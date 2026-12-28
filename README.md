@@ -10,7 +10,7 @@ Modules de révision pour **comprendre la conception de systèmes** : comment un
 | Fichier | Module |
 |---|---|
 | `index.html` | Portail : point d'entrée vers tous les modules |
-| `SysExpo_Anatomy.html` | Anatomy : 40 notions en 9 zones, 445 étapes avec schéma animé, mesures, journal des changements et explication ; parcours automatique, recherche (Ctrl K) |
+| `SysExpo_Anatomy.html` | Anatomy : 40 notions en 9 zones, parcours complet, simulation de 11 incidents, 5 architectures appliquées, 9 fiches de théorie, 445 étapes en schéma animé avec leurs mesures (Capture), recherche (Ctrl K) |
 | `Schema_logique_SysExpo.html` | Schéma logique : 5 architectures (SaaS, boutique, place de marché, mobile, vidéo), 6 paliers de croissance chacune, export PDF |
 | `ateliers.html` | Ateliers : 8 incidents à résoudre, 3 repérages sur schéma, 3 séries de calculs |
 | `fiches.html` | Théorie : 9 fiches de synthèse imprimables |
