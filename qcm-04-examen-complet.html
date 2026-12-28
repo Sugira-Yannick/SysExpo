@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QCM SysExpo 4 : Examen complet</title>
+    <style>
+        /* === STYLES IDENTIQUES AU MODÈLE FOURNI === */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1413;
+                --surface: #101c1b;
+                --surface-2: #16211f;
+                --ink: #e7eeec;
+                --ink-soft: #9fb0ac;
+                --line: #24332f;
+                --accent: #3fc2b9;
+                --accent-ink: #bff3ee;
+                --accent-dim: #1c3a38;
+                --success: #4fbe7b;
+                --success-dim: #16302170;
+                --danger: #e2685d;
+                --danger-dim: #3a1c1970;
+                --warning: #e0ac55;
+                --warning-dim: #3a2f1670;
+                --shadow: 0 12px 32px -16px rgba(0, 0, 0, .55);
+            }
+        }
+        :root {
+            --bg: #f3f6f4;
+            --surface: #ffffff;
+            --surface-2: #e9edeb;
+            --ink: #142221;
+            --ink-soft: #526460;
+            --line: #d9e1de;
+            --accent: #0e7c86;
+            --accent-ink: #063c42;
+            --accent-dim: #dcefee;
+            --success: #2e8b57;
+            --success-dim: #e3f3e8;
+            --danger: #c1443b;
+            --danger-dim: #fbe7e5;
+            --warning: #a3701f;
+            --warning-dim: #f7ecda;
+            --shadow: 0 12px 32px -18px rgba(20, 40, 38, .28);
+            --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+            --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+        }
+        :root[data-theme="dark"] {
+            --bg: #0b1413;
+            --surface: #101c1b;
+            --surface-2: #16211f;
+            --ink: #e7eeec;
+            --ink-soft: #9fb0ac;
+            --line: #24332f;
+            --accent: #3fc2b9;
+            --accent-ink: #bff3ee;
+            --accent-dim: #1c3a38;
+            --success: #4fbe7b;
+            --success-dim: #16302170;
+            --danger: #e2685d;
+            --danger-dim: #3a1c1970;
+            --warning: #e0ac55;
+            --warning-dim: #3a2f1670;
+            --shadow: 0 12px 32px -16px rgba(0, 0, 0, .55);
+        }
+        :root[data-theme="light"] {
+            --bg: #f3f6f4;
+            --surface: #ffffff;
+            --surface-2: #e9edeb;
+            --ink: #142221;
+            --ink-soft: #526460;
+            --line: #d9e1de;
+            --accent: #0e7c86;
+            --accent-ink: #063c42;
+            --accent-dim: #dcefee;
+            --success: #2e8b57;
+            --success-dim: #e3f3e8;
+            --danger: #c1443b;
+            --danger-dim: #fbe7e5;
+            --warning: #a3701f;
+            --warning-dim: #f7ecda;
+            --shadow: 0 12px 32px -18px rgba(20, 40, 38, .28);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg);
+            padding-top: 6px;
+            padding-bottom: 10px;
+        }
+        .linkbar {
+            height: 6px;
+            border-radius: 4px;
+            background: var(--surface-2);
+            overflow: hidden;
+            border: 1px solid var(--line);
+        }
+        .linkbar>span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-ink));
+            transition: width .35s ease;
+        }
+        .topmeta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            letter-spacing: .02em;
+        }
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin: 0 0 10px;
+        }
+        h1 {
+            font-size: clamp(24px, 4vw, 32px);
+            line-height: 1.15;
+            margin: 0 0 12px;
+            text-wrap: balance;
+            letter-spacing: -.01em;
+        }
+        h2 {
+            font-size: 19px;
+            margin: 0 0 10px;
+            text-wrap: balance;
+        }
+        p {
+            color: var(--ink-soft);
+            margin: 0 0 14px;
+        }
+        strong {
+            color: var(--ink);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .grid4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+        @media (max-width: 520px) {
+            .grid4 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .comp-tile {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            background: var(--surface-2);
+        }
+        .comp-tile .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: .05em;
+        }
+        .comp-tile .name {
+            font-size: 13.5px;
+            margin-top: 3px;
+            color: var(--ink);
+        }
+        button.primary {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: .02em;
+            cursor: pointer;
+            background: var(--accent);
+            color: var(--surface);
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            box-shadow: var(--shadow);
+        }
+        button.primary:hover {
+            filter: brightness(1.06);
+        }
+        button.primary:focus-visible,
+        button.ghost:focus-visible,
+        .opt:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        button.ghost {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px 18px;
+        }
+        button.ghost:hover {
+            color: var(--ink);
+            border-color: var(--ink-soft);
+        }
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+        .btnrow {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: .04em;
+            padding: 4px 9px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            color: var(--ink-soft);
+            background: var(--surface-2);
+            text-transform: uppercase;
+        }
+        .qhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .qnum {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+        .qtext {
+            font-size: 17px;
+            color: var(--ink);
+            margin: 0 0 8px;
+            text-wrap: balance;
+        }
+        .qhint {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin: 0 0 14px;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            min-height: 14px;
+        }
+        .opt {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            text-align: left;
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 13px 14px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 14.5px;
+            color: var(--ink);
+            transition: border-color .15s, background .15s;
+        }
+        .opt:hover {
+            border-color: var(--accent);
+        }
+        .opt .letter {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            margin-top: 1px;
+        }
+        .opt.selected {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .opt.correct {
+            border-color: var(--success);
+            background: var(--success-dim);
+        }
+        .opt.incorrect {
+            border-color: var(--danger);
+            background: var(--danger-dim);
+        }
+        .opt.missed {
+            border-color: var(--warning);
+            background: var(--warning-dim);
+        }
+        .opt.correct .letter {
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .opt.incorrect .letter {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .opt.missed .letter {
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        .opt.disabled {
+            cursor: default;
+        }
+        .explain {
+            display: none;
+            margin-top: 4px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            font-size: 13.5px;
+            color: var(--ink-soft);
+        }
+        .explain.show {
+            display: block;
+        }
+        .explain b {
+            color: var(--ink);
+        }
+        .explain .src {
+            display: block;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+        }
+        .scorewrap {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .scoregauge {
+            position: relative;
+            width: 128px;
+            height: 128px;
+            flex: none;
+        }
+        .scoregauge svg {
+            transform: rotate(-90deg);
+        }
+        .scoregauge .num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+        }
+        .scoregauge .num .val {
+            font-size: 26px;
+            font-variant-numeric: tabular-nums;
+        }
+        .scoregauge .num .max {
+            font-size: 11px;
+            color: var(--ink-soft);
+        }
+        .level-badge {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: .02em;
+            padding: 5px 11px;
+            border-radius: 100px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .barrow {
+            display: grid;
+            grid-template-columns: 150px 1fr 48px;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .barrow .lbl {
+            font-size: 13px;
+            color: var(--ink);
+        }
+        .barrow .track {
+            height: 9px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .barrow .fill {
+            height: 100%;
+            border-radius: 6px;
+        }
+        .barrow .pct {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-align: right;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+        .col2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 22px 0;
+        }
+        @media (max-width: 560px) {
+            .col2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .verdict-box {
+            border-radius: 12px;
+            padding: 16px 17px;
+            border: 1px solid var(--line);
+        }
+        .verdict-box.good {
+            background: var(--success-dim);
+            border-color: var(--success);
+        }
+        .verdict-box.bad {
+            background: var(--danger-dim);
+            border-color: var(--danger);
+        }
+        .verdict-box .vt {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 6px;
+        }
+        .verdict-box.good .vt {
+            color: var(--success);
+        }
+        .verdict-box.bad .vt {
+            color: var(--danger);
+        }
+        .verdict-box ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+            color: var(--ink);
+        }
+        .verdict-box li {
+            margin-bottom: 4px;
+        }
+        .reviewfilters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 22px 0 16px;
+        }
+        .filterbtn {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 7px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+        .filterbtn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--surface);
+        }
+        .reviewitem {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            background: var(--surface-2);
+        }
+        .reviewitem.wrong {
+            border-left: 3px solid var(--danger);
+        }
+        .reviewitem.right {
+            border-left: 3px solid var(--success);
+        }
+        .reviewitem .rtop {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .reviewitem .rq {
+            font-size: 14px;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .reviewitem .ryour {
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        .reviewitem .rcorrect {
+            font-size: 13px;
+            color: var(--success);
+            margin-bottom: 6px;
+        }
+        .reviewitem .rexp {
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+        .reviewitem .rsrc {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+        footer.note {
+            margin-top: 26px;
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-family: var(--font-mono);
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style><!-- sysexpo-theme --><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet"><style id="sysexpo-theme">
+:root{--nx-bg:#080812;--nx-bg2:#0d0d1e;--nx-bg3:#12122a;--nx-border:rgba(100,140,200,.18);--nx-border2:rgba(100,140,200,.35);--nx-p:#4af2c8;--nx-text:#c8d5e0;--nx-text2:#8899aa;--nx-text3:#445566;--nx-textb:#eef4ff;color-scheme:dark}
+html{background:#080812}
+body{min-height:100vh;background-attachment:fixed!important;}
+body{background:radial-gradient(ellipse at 20% 0%,rgba(74,242,200,.06),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(168,85,247,.06),transparent 50%),var(--nx-bg)!important;color:var(--nx-text)}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#a855f7,#4af2c8,#ec4899);opacity:.85;pointer-events:none}
+h1,h2,h3{font-family:'Orbitron',sans-serif!important;letter-spacing:.04em}
+::selection{background:rgba(74,242,200,.25)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:var(--nx-bg)}::-webkit-scrollbar-thumb{background:var(--nx-border2);border-radius:3px}
+
+:root,:root[data-theme="dark"],:root[data-theme="light"]{
+ --bg:#080812;--surface:#0d0d1e;--surface-2:#12122a;--ink:#c8d5e0;--ink-soft:#8899aa;--line:rgba(100,140,200,.22);
+ --accent:#4af2c8;--accent-ink:#eef4ff;--accent-dim:rgba(74,242,200,.12);
+ --success:#22c55e;--success-dim:rgba(34,197,94,.13);--danger:#ef4444;--danger-dim:rgba(239,68,68,.13);--warning:#eab308;--warning-dim:rgba(234,179,8,.13);
+ --shadow:0 0 0 1px rgba(100,140,200,.12),0 14px 40px -18px rgba(0,0,0,.8);
+ --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--font-sans:'JetBrains Mono',ui-monospace,Consolas,monospace}
+/* ---- palette complète de l'Anatomy ---- */
+:root{--z1:#ef4444;--z2:#f97316;--z3:#eab308;--z4:#22c55e;--z5:#06b6d4;--z6:#a855f7;--z7:#4af2c8;--z8:#ec4899}
+/* portail : une couleur de zone par module, comme les couches de l'Anatomy */
+.qcm-grid>.qcm-card:nth-child(1){--zc:#ef4444}.qcm-grid>.qcm-card:nth-child(2){--zc:#22c55e}.qcm-grid>.qcm-card:nth-child(3){--zc:#a855f7}
+.qcm-grid>.qcm-card:nth-child(4){--zc:#eab308}.qcm-grid>.qcm-card:nth-child(5){--zc:#4af2c8}.qcm-grid>.qcm-card:nth-child(6){--zc:#ec4899}
+.qcm-card{border:1px solid rgba(100,140,200,.18)!important;border-left:3px solid var(--zc)!important;background:linear-gradient(180deg,#12122a,#0d0d1e)!important}
+.qcm-card:hover{border-color:var(--zc)!important;box-shadow:0 0 24px -8px var(--zc)!important}
+.qcm-card .badge{background:color-mix(in srgb,var(--zc) 14%,transparent)!important;color:var(--zc)!important;border:1px solid color-mix(in srgb,var(--zc) 40%,transparent)}
+.qcm-card .title{color:#eef4ff!important}
+.qcm-card .num{color:var(--zc)!important}
+.qcm-card .tag{background:transparent!important;border:1px solid rgba(100,140,200,.3)!important;color:#8899aa!important}
+.qcm-card .tag.highlight{background:color-mix(in srgb,var(--zc) 14%,transparent)!important;border-color:color-mix(in srgb,var(--zc) 45%,transparent)!important;color:var(--zc)!important}
+.badge-strip .pill:nth-child(8n+1){--pc:#4af2c8}.badge-strip .pill:nth-child(8n+2){--pc:#ef4444}.badge-strip .pill:nth-child(8n+3){--pc:#f97316}.badge-strip .pill:nth-child(8n+4){--pc:#22c55e}
+.badge-strip .pill:nth-child(8n+5){--pc:#06b6d4}.badge-strip .pill:nth-child(8n+6){--pc:#a855f7}.badge-strip .pill:nth-child(8n+7){--pc:#ec4899}.badge-strip .pill:nth-child(8n+8){--pc:#eab308}
+.badge-strip .pill{background:transparent!important;border:1px solid color-mix(in srgb,var(--pc) 45%,transparent)!important;color:var(--pc)!important}
+.badge-strip .pill.active{background:color-mix(in srgb,var(--pc) 15%,transparent)!important}
+.eyebrow{color:#4af2c8!important;text-shadow:0 0 18px rgba(74,242,200,.35)}
+/* QCM : boutons comme la barre d'outils de l'Anatomy */
+button.primary{background:transparent!important;color:#4af2c8!important;border:1px solid rgba(74,242,200,.5)!important;box-shadow:0 0 18px -8px rgba(74,242,200,.6)!important;text-transform:uppercase;letter-spacing:.12em;font-size:12px!important}
+button.primary:hover{background:rgba(74,242,200,.1)!important}
+button.ghost{background:transparent!important;color:#8899aa!important;border:1px solid rgba(100,140,200,.35)!important;text-transform:uppercase;letter-spacing:.12em;font-size:12px!important}
+button.ghost:hover{color:#eef4ff!important;border-color:rgba(100,140,200,.6)!important}
+#validateBtn{color:#a855f7!important;border-color:rgba(168,85,247,.5)!important;box-shadow:0 0 18px -8px rgba(168,85,247,.6)!important}
+#validateBtn:hover{background:rgba(168,85,247,.1)!important}
+/* compétences : couleurs de zones */
+.grid4>.comp-tile:nth-child(8n+1){--zc:#ef4444}.grid4>.comp-tile:nth-child(8n+2){--zc:#f97316}.grid4>.comp-tile:nth-child(8n+3){--zc:#eab308}.grid4>.comp-tile:nth-child(8n+4){--zc:#22c55e}
+.grid4>.comp-tile:nth-child(8n+5){--zc:#06b6d4}.grid4>.comp-tile:nth-child(8n+6){--zc:#a855f7}.grid4>.comp-tile:nth-child(8n+7){--zc:#4af2c8}.grid4>.comp-tile:nth-child(8n+8){--zc:#ec4899}
+.comp-tile{border-left:3px solid var(--zc,#4af2c8)!important}
+.comp-tile .tag{color:var(--zc,#4af2c8)!important}
+.chip{color:#06b6d4!important;border-color:rgba(6,182,212,.4)!important;background:rgba(6,182,212,.08)!important}
+.qnum{color:#a855f7!important}
+.opt .letter{border-color:rgba(100,140,200,.35)!important;color:#8899aa!important}
+.opt:hover{border-color:rgba(74,242,200,.4)!important}
+.opt.selected{border-color:#4af2c8!important;background:rgba(74,242,200,.08)!important}
+.opt.selected .letter{background:#4af2c8!important;color:#080812!important;border-color:#4af2c8!important}
+.opt.correct{border-color:#22c55e!important;background:rgba(34,197,94,.1)!important}
+.opt.incorrect{border-color:#ef4444!important;background:rgba(239,68,68,.1)!important}
+.opt.missed{border-color:#eab308!important;background:rgba(234,179,8,.1)!important}
+.opt.missed .letter{background:#eab308!important;color:#080812!important;border-color:#eab308!important}
+.explain{border-left:3px solid #06b6d4!important;background:rgba(6,182,212,.07)!important}
+.explain .src{color:#a855f7!important}
+.qhint{color:#eab308!important}
+/* résultats */
+.scoregauge .num .val{color:#4af2c8!important;font-family:'Orbitron',sans-serif;text-shadow:0 0 20px rgba(74,242,200,.4)}
+.level-badge{border:1px solid rgba(168,85,247,.45)!important;color:#a855f7!important;background:rgba(168,85,247,.1)!important}
+.barrow:nth-of-type(8n+1){--zc:#ef4444}.barrow:nth-of-type(8n+2){--zc:#f97316}.barrow:nth-of-type(8n+3){--zc:#eab308}.barrow:nth-of-type(8n+4){--zc:#22c55e}
+.barrow:nth-of-type(8n+5){--zc:#06b6d4}.barrow:nth-of-type(8n+6){--zc:#a855f7}.barrow:nth-of-type(8n+7){--zc:#4af2c8}.barrow:nth-of-type(8n+8){--zc:#ec4899}
+.barrow .fill{background:var(--zc,#4af2c8)!important;box-shadow:0 0 10px -2px var(--zc,#4af2c8)}
+.barrow .track{background:#12122a!important}
+.verdict-box.good{border-color:rgba(34,197,94,.4)!important;background:rgba(34,197,94,.07)!important}.verdict-box.good .vt{color:#22c55e!important}
+.verdict-box.bad{border-color:rgba(239,68,68,.4)!important;background:rgba(239,68,68,.07)!important}.verdict-box.bad .vt{color:#ef4444!important}
+.filterbtn{border-color:rgba(100,140,200,.3)!important;color:#8899aa!important;background:transparent!important}
+.filterbtn.active{border-color:#ec4899!important;color:#ec4899!important;background:rgba(236,72,153,.1)!important}
+.reviewitem.right{border-left:3px solid #22c55e!important}.reviewitem.wrong{border-left:3px solid #ef4444!important}
+.reviewitem .rcorrect{color:#22c55e!important}.reviewitem .rsrc{color:#a855f7!important}
+#progressFill{background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#a855f7,#4af2c8,#ec4899)!important;background-size:100vw 100%!important;box-shadow:0 0 12px -2px rgba(74,242,200,.6)}
+#gaugeCircle{stroke:#4af2c8!important;filter:drop-shadow(0 0 6px rgba(74,242,200,.6))}
+#scoreLiveText{color:#22c55e!important}
+#restartBtn{color:#ef4444!important;border-color:rgba(239,68,68,.45)!important}
+.reviewitem.wrong .rtop .chip:last-child{color:#ef4444!important;border-color:rgba(239,68,68,.45)!important;background:rgba(239,68,68,.1)!important}
+.reviewitem.right .rtop .chip:last-child{color:#22c55e!important;border-color:rgba(34,197,94,.45)!important;background:rgba(34,197,94,.1)!important}
+</style><!-- /sysexpo-theme -->
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar hidden" id="topbar">
+            <div class="linkbar"><span id="progressFill" style="width:0%"></span></div>
+            <div class="topmeta">
+                <span id="progressText">Question 0/83</span>
+                <span id="scoreLiveText">Score provisoire : 0</span>
+            </div>
+        </div>
+
+        <section id="screenIntro">
+            <p class="eyebrow">QCM 4 · 83 questions</p>
+            <h1>Examen complet SysExpo<span style="display:block;font-size:.55em;line-height:1.5;margin-top:10px;color:#8899aa;font-weight:400">83 questions sur toute la conception de systèmes</span></h1>
+            <p>Les questions des trois QCM réunies, dans un ordre nouveau à chaque passage, pour vérifier que vous suivez un système de bout en bout.</p>
+            <div class="card">
+                <h2>Thèmes couverts</h2>
+                <div class="grid4">
+                    <div class="comp-tile"><div class="tag">Fondations</div><div class="name">Le trajet d'une requête, Latence et débit, Calcul de coin de table</div></div>
+                    <div class="comp-tile"><div class="tag">Montée en charge</div><div class="name">Vertical ou horizontal, Répartition de charge, Services sans état, Mise en cache, Diffusion de contenu (CDN)</div></div>
+                    <div class="comp-tile"><div class="tag">Données et stockage</div><div class="name">SQL ou NoSQL, Index, Moteurs de stockage, Réplication, Sharding, Hachage cohérent, Identifiants uniques à grande échelle, CAP et cohérence, Consensus et leaders, Transactions et isolation, Fichiers et médias</div></div>
+                    <div class="comp-tile"><div class="tag">Communication</div><div class="name">REST, RPC et GraphQL, Files de messages, Pub/sub et événements, Mises à jour en temps réel</div></div>
+                    <div class="comp-tile"><div class="tag">Fiabilité</div><div class="name">Redondance et bascule, Limitation de débit, Délais et nouveaux essais, Observabilité</div></div>
+                    <div class="comp-tile"><div class="tag">Architecture</div><div class="name">Monolithe ou microservices, Découverte de services et passerelles, Sagas et transactions distribuées, Traitement par lots et en flux</div></div>
+                    <div class="comp-tile"><div class="tag">Sécurité</div><div class="name">Authentification, Autorisation, Chiffrement et secrets</div></div>
+                    <div class="comp-tile"><div class="tag">Livraison</div><div class="name">Tests, CI/CD et déploiements</div></div>
+                    <div class="comp-tile"><div class="tag">Systèmes complets</div><div class="name">Conception générale et détaillée, Concevoir un raccourcisseur d'URL, Concevoir un fil d'actualité, Concevoir une messagerie</div></div>
+                </div>
+                <p><strong>83 questions</strong> avec corrigé détaillé et renvoi vers l'étape correspondante de l'Anatomy.</p>
+                <p style="margin-bottom:0;">Une seule bonne réponse par question. Pas de retour en arrière possible.</p>
+                <div class="btnrow">
+                    <button class="primary" id="startBtn">Commencer le QCM →</button>
+                    <button class="ghost" type="button" onclick="location.href='index.html'">← Retour au portail</button>
+                </div>
+            </div>
+            <footer class="note">SysExpo · entraînement local, aucune donnée n'est envoyée.</footer>
+        </section>
+
+        <section id="screenQuiz" class="hidden">
+            <div class="card">
+                <div class="qhead">
+                    <span class="chip" id="compChip">Thème</span>
+                    <span class="qnum" id="qNumLabel">Q1/83</span>
+                </div>
+                <p class="qtext" id="qText"></p>
+                <p class="qhint" id="qHint"></p>
+                <div id="optsWrap"></div>
+                <div class="explain" id="explainBox"></div>
+                <div class="btnrow">
+                    <button class="primary hidden" id="validateBtn" disabled>Valider ma réponse</button>
+                    <button class="primary" id="nextBtn" disabled>Question suivante →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screenResults" class="hidden">
+            <p class="eyebrow">Résultat</p>
+            <h1 id="resultsTitle">Bilan : toute la conception de systèmes</h1>
+            <div class="card">
+                <div class="scorewrap">
+                    <div class="scoregauge">
+                        <svg width="128" height="128" viewBox="0 0 128 128">
+                            <circle cx="64" cy="64" r="54" fill="none" stroke="var(--surface-2)" stroke-width="12"/>
+                            <circle id="gaugeCircle" cx="64" cy="64" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339"/>
+                        </svg>
+                        <div class="num"><span class="val" id="scoreVal">0</span><span class="max">/ 83</span></div>
+                    </div>
+                    <div>
+                        <span class="level-badge" id="levelBadge">—</span>
+                        <p id="levelDesc" style="margin:0; max-width:420px;"></p>
+                    </div>
+                </div>
+                <h2>Score par thème</h2>
+                <div id="compBars"></div>
+                <div class="col2">
+                    <div class="verdict-box good">
+                        <div class="vt">Points forts</div>
+                        <ul id="strengthsList"></ul>
+                    </div>
+                    <div class="verdict-box bad">
+                        <div class="vt">Points à consolider</div>
+                        <ul id="weaknessesList"></ul>
+                    </div>
+                </div>
+            </div>
+            <h2 style="margin-top:30px;">Corrigé détaillé</h2>
+            <div class="reviewfilters" id="reviewFilters">
+                <button class="filterbtn active" data-f="all">Toutes (83)</button>
+                <button class="filterbtn" data-f="wrong">Erreurs</button>
+                <button class="filterbtn" data-f="Fondations">Fondations</button>
+                <button class="filterbtn" data-f="Montée en charge">Montée en charge</button>
+                <button class="filterbtn" data-f="Données et stockage">Données et stockage</button>
+                <button class="filterbtn" data-f="Communication">Communication</button>
+                <button class="filterbtn" data-f="Fiabilité">Fiabilité</button>
+                <button class="filterbtn" data-f="Architecture">Architecture</button>
+                <button class="filterbtn" data-f="Sécurité">Sécurité</button>
+                <button class="filterbtn" data-f="Livraison">Livraison</button>
+                <button class="filterbtn" data-f="Systèmes complets">Systèmes complets</button>
+            </div>
+            <div id="reviewList"></div>
+            <div class="btnrow">
+                <button class="ghost" id="restartBtn">Recommencer un passage</button>
+                <button class="ghost" type="button" onclick="location.href='index.html'">← Retour au portail</button>
+            </div>
+            <footer class="note">SysExpo · entraînement local, aucune donnée n'est envoyée.</footer>
+        </section>
+    </div>
+
+    <script>
+        // === QUESTIONS : 83 questions SysExpo ===
+        const COMPS = ["Fondations", "Montée en charge", "Données et stockage", "Communication", "Fiabilité", "Architecture", "Sécurité", "Livraison", "Systèmes complets"];
+        const QUESTIONS = [
+            {"comp": "Fondations", "q": "Une page se charge en 155 ms. Le serveur et la base n'ont travaillé qu'environ 25 ms. Où est passé le reste ?", "opts": ["Le rendu dans le navigateur", "Des messages qui traversent le réseau", "L'attente d'un thread libre", "La résolution DNS à elle seule"], "correct": 1, "exp": "DNS, deux négociations, la requête et le téléchargement sont du temps passé sur le réseau. Le code du serveur est souvent la plus petite part, jusqu'à ce qu'une requête lente s'invite.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#request-lifecycle/10\" style=\"color:inherit\">Anatomy : Le trajet d'une requête · Où est passé le temps<\/a>"},
+            {"comp": "Fondations", "q": "Un navigateur ouvre une nouvelle connexion HTTPS en TCP avec TLS 1.3. Combien d'allers-retours avant de pouvoir demander la page ?", "opts": ["Aucun", "Un", "Deux : un pour TCP, un pour TLS", "Un par fichier de la page"], "correct": 2, "exp": "TCP se met d'accord pour parler, TLS établit le chiffrement. C'est pourquoi réutiliser une connexion et être proche de l'utilisateur comptent autant.<br><br><b>Complété dans SysExpo.<\/b> La version de TLS est précisée ici : TLS 1.2 demande un aller-retour de plus, et QUIC (HTTP/3) réunit les deux négociations en une seule. <i>(RFC 8446, RFC 9000)<\/i>", "srcLabel": "<a href=\"SysExpo_Anatomy.html#request-lifecycle/3\" style=\"color:inherit\">Anatomy : Le trajet d'une requête · Ouvrir la connexion<\/a>"},
+            {"comp": "Fondations", "q": "Un serveur est occupé à 96 %. Le débit a peu changé depuis la semaine dernière, mais la latence a été multipliée par sept. Pourquoi ?", "opts": ["Le réseau est devenu plus lent", "Il a trop de threads", "Les rafales s'empilent : plus de marge pour les absorber", "Son disque est plein"], "correct": 2, "exp": "Les requêtes n'arrivent pas régulièrement. Avec 30 % de marge, une rafale se résorbe vite. Avec 4 %, chacune attend derrière la précédente. Visez 60 à 70 % en pointe.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#latency-throughput/3\" style=\"color:inherit\">Anatomy : Latence et débit · La courbe en crosse de hockey<\/a>"},
+            {"comp": "Fondations", "q": "Le temps de réponse moyen est de 180 ms, tout va bien, et pourtant on se plaint de lenteur. Quel chiffre regardez-vous ensuite ?", "opts": ["Le p50", "Le p99", "Le débit", "La température du processeur"], "correct": 1, "exp": "Une moyenne dilue les quelques lents. Le p99 est le temps que seule une requête sur 100 dépasse, et une page qui en fait 30 le rencontre environ une fois sur quatre.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#latency-throughput/4\" style=\"color:inherit\">Anatomy : Latence et débit · Une moyenne cache les cas pénibles<\/a>"},
+            {"comp": "Fondations", "q": "Une recherche interroge 100 serveurs à la fois et les attend tous. Chacun est lent 1 % du temps. À quelle fréquence attend-elle au moins un serveur lent ?", "opts": ["Environ 1 % du temps", "Environ 10 %", "Environ 63 %", "À chaque fois"], "correct": 2, "exp": "1 − 0,99¹⁰⁰ ≈ 63 %. La diffusion transforme une traîne rare sur un serveur en cas courant pour la page entière. Le remède habituel : une requête de couverture envoyée à une autre copie.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#latency-throughput/8\" style=\"color:inherit\">Anatomy : Latence et débit · Une requête, beaucoup de serveurs<\/a>"},
+            {"comp": "Fondations", "q": "10 millions de personnes utilisent votre application chaque jour et font chacune 20 requêtes environ. Combien de requêtes par seconde en moyenne ?", "opts": ["Environ 230", "Environ 2 300", "Environ 23 000", "Environ 230 000"], "correct": 1, "exp": "200 millions de requêtes par jour divisées par 86 400 secondes (disons 100 000). On dimensionne ensuite pour la pointe, en général deux à trois fois plus.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#napkin-math/2\" style=\"color:inherit\">Anatomy : Calcul de coin de table · Des utilisateurs aux requêtes par seconde<\/a>"},
+            {"comp": "Montée en charge", "q": "Votre unique serveur est à 100 % de CPU et les requêtes attendent. Quel remède ne demande aucun changement de code ?", "opts": ["Ajouter un cache devant la base", "Passer à une machine plus grosse", "Placer trois serveurs derrière un répartiteur", "Découper l'application en services"], "correct": 1, "exp": "Agrandir la machine ne change rien à la conception, le code n'en sait rien. C'est le premier geste le plus simple, jusqu'à ce que les machines ne suffisent plus ou qu'une panne coûte trop cher.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#vertical-horizontal/3\" style=\"color:inherit\">Anatomy : Vertical ou horizontal · Première voie : une machine plus puissante<\/a>"},
+            {"comp": "Montée en charge", "q": "La plupart des requêtes durent 5 ms, quelques-unes 5 secondes. Quelle règle évite qu'un serveur se noie dans les lentes ?", "opts": ["Le tour de rôle", "Le hachage d'IP", "Le moins de connexions", "Le tour de rôle pondéré"], "correct": 2, "exp": "Un serveur coincé sur du travail lent garde plus de requêtes ouvertes, cette règle lui en envoie donc moins. Le tour de rôle compte des requêtes, pas du travail.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#load-balancing/5\" style=\"color:inherit\">Anatomy : Répartition de charge · Least connections : au moins occupé<\/a>"},
+            {"comp": "Montée en charge", "q": "Vous ajoutez un second serveur. Des utilisateurs doivent maintenant se reconnecter au hasard. Pourquoi ?", "opts": ["Le répartiteur est surchargé", "Chaque serveur garde ses sessions dans sa mémoire", "La base est trop lente", "Deux serveurs divisent par deux la durée d'un cookie"], "correct": 1, "exp": "La connexion s'est faite sur un serveur, la requête suivante arrive sur l'autre, qui n'en sait rien. Placez la session dans un stockage commun ou dans un jeton signé.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#stateless/2\" style=\"color:inherit\">Anatomy : Services sans état · La requête suivante arrive ailleurs<\/a>"},
+            {"comp": "Montée en charge", "q": "Un accès réussi au cache prend 1 ms, une lecture en base 20 ms. Le taux de réussite passe de 80 à 95 %. Qu'arrive-t-il au nombre de lectures qui atteignent la base ?", "opts": ["Il baisse de 15 %", "Il est divisé par deux", "Il tombe au quart", "Il ne change pas"], "correct": 2, "exp": "Seuls les échecs atteignent la base, et ils passent de 20 à 5 % des lectures. Quelques points de réussite de plus soulagent énormément la base.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#caching/4\" style=\"color:inherit\">Anatomy : Mise en cache · Tout dépend du taux de succès<\/a>"},
+            {"comp": "Montée en charge", "q": "La clé la plus demandée du cache expire. Un instant après, la base cale sous des milliers de requêtes identiques. Quel est le remède ?", "opts": ["Un filtre de Bloom des clés valides", "Un TTL plus court sur toutes les clés", "Plus de mémoire pour le cache", "Laisser une seule requête recharger la clé pendant que les autres attendent"], "correct": 3, "exp": "C'est une ruée. Toutes ont échoué en même temps et cherchent la même réponse. Une seule va la chercher, les autres attendent quelques millisecondes ce résultat.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#caching/9\" style=\"color:inherit\">Anatomy : Mise en cache · Laisser une seule requête recharger<\/a>"},
+            {"comp": "Montée en charge", "q": "Vous remplacez logo.png, mais des gens reçoivent l'ancien pendant des heures. Qu'est-ce qui empêche que cela se reproduise ?", "opts": ["Une empreinte du contenu dans le nom du fichier", "Un TTL d'une minute sur tout", "Purger le CDN après chaque déploiement", "Ne jamais mettre d'images en cache"], "correct": 0, "exp": "Une nouvelle version a un nouveau nom, aucun cache ne peut donc la confondre avec l'ancienne, et les fichiers se gardent un an. La purge agit sur le CDN, mais pas sur les copies dans les navigateurs.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#cdn/6\" style=\"color:inherit\">Anatomy : Diffusion de contenu (CDN) · Un nom différent pour chaque version<\/a>"},
+            {"comp": "Données et stockage", "q": "Une boutique stocke des paiements, un catalogue où chaque type de produit a ses champs, et des sessions. Quelle répartition a le plus de sens ?", "opts": ["Tout en clé-valeur, pour la vitesse", "Tout en documents, car ils s'étendent bien", "Paiements en relationnel, catalogue en documents, sessions en clé-valeur", "Paiements en clé-valeur, sessions en relationnel"], "correct": 2, "exp": "L'argent exige des transactions sur plusieurs lignes, un catalogue contient des fiches de formes différentes, et une session se lit toujours par son identifiant. Commencez avec une seule base, et ajoutez-en une autre quand un type de données la réclame clairement.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#sql-nosql/7\" style=\"color:inherit\">Anatomy : SQL ou NoSQL · Chacune à sa place<\/a>"},
+            {"comp": "Données et stockage", "q": "Une table a un index sur (country, city). Quelle requête ne peut pas en profiter efficacement ?", "opts": ["WHERE country = 'NL'", "WHERE city = 'Delft'", "WHERE country = 'NL' AND city = 'Delft'", "Les trois en profitent"], "correct": 1, "exp": "Un index composé est trié par sa première colonne, puis par la deuxième à l'intérieur, comme un annuaire trié par nom puis par prénom. Sans la première colonne, il n'y a pas de point de départ, et la base parcourt.<br><br><b>Complété dans SysExpo.<\/b> La question d'origine dit « ne peut pas l'utiliser ». Certaines bases savent pourtant parcourir l'index pour chaque valeur de la première colonne (skip scan) : Oracle, MySQL 8 dans certains cas, PostgreSQL depuis la version 18. Rentable seulement si cette colonne a peu de valeurs. <i>(Notes de version PostgreSQL 18)<\/i>", "srcLabel": "<a href=\"SysExpo_Anatomy.html#indexes/6\" style=\"color:inherit\">Anatomy : Index · Index composites : l'ordre compte<\/a>"},
+            {"comp": "Données et stockage", "q": "La base répond « enregistré », et le courant est coupé juste après. Qu'est-ce qui fait survivre cette écriture ?", "opts": ["Le changement a été ajouté au journal et forcé sur le disque avant la réponse", "La page modifiée était encore en mémoire", "Le prochain checkpoint l'aurait écrite", "Un suiveur la renverra"], "correct": 0, "exp": "On ajoute quelques octets décrivant le changement, on fait fsync, puis on répond. Les pages sont modifiées en mémoire et écrites plus tard. Après un plantage, le moteur rejoue le journal et reconstruit ce qu'il avait promis.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#storage-engines/3\" style=\"color:inherit\">Anatomy : Moteurs de stockage · Noter d'abord : le journal d'écriture anticipée<\/a>"},
+            {"comp": "Données et stockage", "q": "Alice change de nom, la page se recharge et elle voit l'ancien. Rien n'est cassé. Que s'est-il passé ?", "opts": ["L'écriture a été annulée", "Deux leaders n'étaient pas d'accord", "Le leader était trop occupé pour l'enregistrer", "Sa lecture est partie vers un suiveur en retard"], "correct": 3, "exp": "La réplication est en général asynchrone : le leader confirme aussitôt et transmet le changement un instant plus tard. Pendant quelques secondes après une écriture, envoyez les lectures de cette personne au leader.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#replication/4\" style=\"color:inherit\">Anatomy : Réplication · Les copies ont du retard<\/a>"},
+            {"comp": "Données et stockage", "q": "Une migration exécute UPDATE users SET email = NULL sans WHERE. Vous avez trois suiveurs en bonne santé. Qu'est-ce qui ramène les e-mails ?", "opts": ["Promouvoir un suiveur", "Restaurer un instantané et rejouer le journal jusqu'à juste avant l'erreur", "Attendre que la réplication se stabilise", "Redémarrer le leader"], "correct": 1, "exp": "La réplication a copié l'erreur partout en une seconde. Les répliques protègent d'une machine en panne, pas d'une mauvaise écriture. Pour cela, il faut des sauvegardes et une restauration à un instant précis.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#replication/9\" style=\"color:inherit\">Anatomy : Réplication · Cas : la migration sans WHERE<\/a>"},
+            {"comp": "Données et stockage", "q": "Les utilisateurs sont partitionnés par plages d'identifiants, et les nouveaux inscrits sont les plus actifs. Quel est le problème ?", "opts": ["Chercher une personne oblige à interroger toutes les partitions", "Les identifiants se heurtent entre partitions", "La dernière partition reçoit la plupart des écritures et la première ne fait rien", "Aucun : les plages répartissent bien la charge"], "correct": 2, "exp": "Les identifiants grandissent avec le temps, tout ce qui est neuf arrive donc dans la dernière plage. Des données qui arrivent dans l'ordre s'entassent au même endroit. Hacher la clé disperse les voisins.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#sharding/3\" style=\"color:inherit\">Anatomy : Sharding · Les intervalles créent des points chauds<\/a>"},
+            {"comp": "Données et stockage", "q": "Un groupe de caches choisit son serveur par hash(clé) % 4. Vous en ajoutez un cinquième. Quelle part des clés change de serveur ?", "opts": ["Environ 80 %", "Environ 50 %", "Environ 20 %", "Aucune"], "correct": 0, "exp": "Changer N change le reste pour presque toutes les clés : la plupart du cache échoue d'un coup et la base encaisse la ruée. Sur un anneau de hachage, le nouveau serveur ne prend que des arcs, environ un cinquième des clés.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#consistent-hashing/9\" style=\"color:inherit\">Anatomy : Hachage cohérent · Cas : agrandir une grappe de cache<\/a>"},
+            {"comp": "Données et stockage", "q": "Vous partitionnez la table des commandes, et chaque partition garde son propre compteur. Qu'est-ce qui casse ?", "opts": ["Les insertions ralentissent", "Les identifiants ne tiennent plus sur 64 bits", "Les commandes ne sont plus triées par date", "Deux commandes différentes reçoivent le même identifiant"], "correct": 3, "exp": "Les deux compteurs distribuent 1004. L'unicité doit valoir pour tout le système : UUID v7, Snowflake, ou un serveur de tickets qui distribue des blocs.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#unique-ids/2\" style=\"color:inherit\">Anatomy : Identifiants uniques à grande échelle · Deux shards, deux compteurs<\/a>"},
+            {"comp": "Données et stockage", "q": "Avec N = 3 copies, quel réglage garantit qu'une lecture rencontre au moins une copie qui a la dernière écriture confirmée ?", "opts": ["W = 1, R = 1", "W = 2, R = 2", "W = 1, R = 2", "W = 2, R = 1"], "correct": 1, "exp": "Quand W + R dépasse N, chaque lecture recouvre au moins une copie qui a confirmé la dernière écriture. 2 + 2 = 4 > 3. Les autres réglages peuvent la manquer.<br><br><b>Complété dans SysExpo.<\/b> La question d'origine promet qu'une lecture « voit la dernière écriture ». Le recouvrement ne suffit pas à une cohérence forte : écritures simultanées, écriture partiellement réussie ou horloges décalées peuvent encore montrer une ancienne valeur. <i>(Kleppmann, Designing Data-Intensive Applications, chap. 5)<\/i>", "srcLabel": "<a href=\"SysExpo_Anatomy.html#cap/8\" style=\"color:inherit\">Anatomy : CAP et cohérence · Quorums : régler le compromis<\/a>"},
+            {"comp": "Données et stockage", "q": "Un cluster de trois nœuds est coupé en deux : un d'un côté, deux de l'autre. Quel côté peut continuer à accepter des écritures ?", "opts": ["Les deux, pour rester disponible", "Aucun, jusqu'au retour du réseau", "Celui qui a l'ancien leader", "Celui qui a deux nœuds"], "correct": 3, "exp": "Rien ne compte sans majorité, et deux sur trois en est une. Le nœud isolé ne peut rien confirmer, même s'il était leader : deux leaders ne peuvent donc jamais gagner ensemble. C'est ainsi qu'on évite le split brain.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#consensus/3\" style=\"color:inherit\">Anatomy : Consensus et leaders · La règle : rien ne compte sans majorité<\/a>"},
+            {"comp": "Données et stockage", "q": "Deux personnes achètent la dernière place au même instant et l'obtiennent toutes les deux. Le code lit le compte, vérifie, puis écrit. Quel est le plus petit correctif ?", "opts": ["L'entourer de BEGIN … COMMIT", "Relancer la requête en cas d'échec", "Une instruction : UPDATE … SET left = left − 1 WHERE left > 0, puis vérifier le nombre de lignes modifiées", "Ajouter un suiveur pour les lectures"], "correct": 2, "exp": "Une transaction simple est tout ou rien, pas l'une après l'autre : en read committed, les deux lectures voient encore 1. Laisser la base vérifier et modifier en une étape atomique supprime l'intervalle.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#transactions/5\" style=\"color:inherit\">Anatomy : Transactions et isolation · Ou tout faire en une instruction<\/a>"},
+            {"comp": "Données et stockage", "q": "Des vidéos de 2 Go passent par vos serveurs d'application, et pendant une affluence toutes les pages ralentissent. Que changez-vous ?", "opts": ["Stocker les vidéos dans la base", "Donner au téléphone une URL présignée pour envoyer directement au stockage objet", "Ajouter des serveurs jusqu'à ce que ça s'arrête", "Compresser d'abord les vidéos sur les serveurs"], "correct": 1, "exp": "Ils ne faisaient que relayer des octets sans les regarder. L'application accorde une permission, valable pour une clé et quelques minutes, puis s'efface. Les gros fichiers partent en morceaux, relancés séparément.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#files/5\" style=\"color:inherit\">Anatomy : Fichiers et médias · Envoyer directement au stockage<\/a>"},
+            {"comp": "Communication", "q": "Un écran de profil enchaîne trois appels REST et télécharge 48 Ko pour en montrer 3. Qu'est-ce qui règle les deux problèmes à la fois ?", "opts": ["Appeler les services en gRPC depuis le téléphone", "Une requête GraphQL qui demande exactement les champs de l'écran", "Un serveur d'API plus gros", "Compresser les trois réponses"], "correct": 1, "exp": "Plusieurs appels pour un écran, c'est du sous-chargement. Des objets entiers pour quelques champs, du sur-chargement. Une requête qui décrit la forme exacte coûte un aller-retour et ne renvoie que l'utile.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#apis/4\" style=\"color:inherit\">Anatomy : REST, RPC et GraphQL · GraphQL : exactement ce qu'il faut<\/a>"},
+            {"comp": "Communication", "q": "Une requête expire et le client la renvoie telle quelle. Laquelle n'est pas sûre à répéter ?", "opts": ["GET /users/42", "PUT /users/42", "DELETE /users/42", "POST /orders"], "correct": 3, "exp": "GET, PUT et DELETE sont idempotents : deux fois donne le même état qu'une. POST crée quelque chose à chaque fois, une commande relancée en devient donc deux, sauf si le serveur reconnaît la répétition.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#apis/2\" style=\"color:inherit\">Anatomy : REST, RPC et GraphQL · REST : des ressources et des verbes<\/a>"},
+            {"comp": "Communication", "q": "Vous voulez renommer le champ name en display_name. Des millions de téléphones ont encore l'application de l'an dernier. Que faites-vous ?", "opts": ["Ajouter display_name, garder name, et ne le retirer que lorsque presque plus personne ne l'utilise", "Renommer : les gens mettront à jour", "Renommer la nuit, quand le trafic est faible", "Renvoyer une erreur demandant la mise à jour"], "correct": 0, "exp": "On ne peut pas forcer une mise à jour mobile, une API évolue donc par ajouts. Ajouter ne casse rien, retirer casse chaque client qui lit encore le champ. Une vraie rupture passe par /v2 à côté de /v1.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#apis/8\" style=\"color:inherit\">Anatomy : REST, RPC et GraphQL · Cas : renommer un champ casse les anciennes applications<\/a>"},
+            {"comp": "Communication", "q": "Un worker termine une conversion et plante juste avant de confirmer. Que se passe-t-il ensuite ?", "opts": ["La tâche est perdue", "Elle part directement dans la file de rebut", "Après le délai, la file la redonne : elle s'exécute deux fois", "La file s'arrête jusqu'au retour du worker"], "correct": 2, "exp": "Une tâche est seulement masquée pendant qu'un worker la tient. Sans accusé, elle réapparaît. C'est la livraison au moins une fois, et la raison pour laquelle une tâche doit être idempotente.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#queues/6\" style=\"color:inherit\">Anatomy : Files de messages · Confirmer quand c'est fini<\/a>"},
+            {"comp": "Communication", "q": "Une file grandit régulièrement depuis six heures, et sa plus vieille tâche en a quatre. Qu'en déduire ?", "opts": ["Elle fait son travail : elle absorbe un pic", "Les tâches arrivent plus vite qu'elles ne se terminent : ajouter de la capacité ou freiner", "Les messages arrivent dans le désordre", "Un message empoisonné bloque la file"], "correct": 1, "exp": "Une file fait gagner du temps, pas de la capacité. Un pic finit par se vider. Une attente qui ne fait que croître montre un débit inférieur aux arrivées. Surveillez l'âge de la plus vieille tâche, pas seulement la longueur.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#queues/10\" style=\"color:inherit\">Anatomy : Files de messages · Quand la file ne se vide jamais<\/a>"},
+            {"comp": "Communication", "q": "Des événements doivent être traités dans l'ordre pour chaque compte, mais vous voulez beaucoup de workers. Comment faire ?", "opts": ["Un seul worker pour tout", "Trier les messages par date dans chaque worker", "Agrandir la file", "Partitionner par identifiant de compte, un lecteur par partition"], "correct": 3, "exp": "Les messages de même clé arrivent toujours dans la même partition, lue dans l'ordre par un seul worker. Les comptes différents avancent en parallèle. L'ordre vaut par clé, jamais globalement.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#queues/9\" style=\"color:inherit\">Anatomy : Files de messages · L'ordre par clé grâce aux partitions<\/a>"},
+            {"comp": "Communication", "q": "Quand une commande est passée, cinq services doivent réagir, et une sixième équipe en prépare un autre. Que doit faire Commandes ?", "opts": ["Les appeler l'un après l'autre et attendre", "Déposer une tâche dans une file commune", "Publier OrderPlaced dans un sujet auquel chacun s'abonne", "Écrire directement dans la base de chacun"], "correct": 2, "exp": "Une file donne chaque message à un consommateur, un sujet donne une copie à chaque abonné. Avec un événement, la commande répond aussitôt, un abonné en panne ne retarde que lui, et la sixième équipe s'abonne simplement.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#pubsub/4\" style=\"color:inherit\">Anatomy : Pub/sub et événements · File ou sujet ?<\/a>"},
+            {"comp": "Communication", "q": "Commandes enregistre une commande puis plante avant de publier OrderPlaced. Comment garantir qu'aucune commande ne reste ignorée ?", "opts": ["Écrire l'événement dans une table outbox dans la même transaction, et laisser un relais le publier", "Publier d'abord, enregistrer ensuite", "Relancer la publication trois fois", "Prendre un broker plus rapide"], "correct": 0, "exp": "Deux systèmes ne se modifient pas ensemble, deux lignes d'une même base si. La commande et son événement sont enregistrés tous les deux ou pas du tout, et le relais insiste jusqu'à ce que le bus accepte.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#pubsub/8\" style=\"color:inherit\">Anatomy : Pub/sub et événements · Cas : enregistrée, jamais annoncée<\/a>"},
+            {"comp": "Communication", "q": "Un tableau de scores en direct n'envoie que du serveur vers le navigateur. Quel est le choix le plus simple ?", "opts": ["Interroger toutes les 100 ms", "Server-Sent Events", "Un WebSocket", "gRPC"], "correct": 1, "exp": "SSE est une réponse HTTP ordinaire qui ne finit jamais : à sens unique, avec reconnexion automatique. Un WebSocket se justifie quand le client répond souvent, comme en messagerie ou en jeu.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#realtime/5\" style=\"color:inherit\">Anatomy : Mises à jour en temps réel · Server-Sent Events : une réponse sans fin<\/a>"},
+            {"comp": "Communication", "q": "La connexion de Bob est sur le serveur 2, celle d'Alice sur le 1. Comment le message de Bob lui parvient-il ?", "opts": ["Le serveur 2 ouvre une connexion vers le téléphone d'Alice", "Le répartiteur déplace Alice vers le serveur 2", "Le serveur 2 publie dans le canal d'Alice ; le serveur 1, abonné, transmet", "Il attend que le téléphone d'Alice interroge"], "correct": 2, "exp": "Un serveur n'écrit que dans les connexions qu'il tient. Le pub/sub relie l'ensemble : celui qui a la connexion d'Alice entend le message et le transmet.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#realtime/7\" style=\"color:inherit\">Anatomy : Mises à jour en temps réel · Passer à l'échelle : qui tient la connexion d'Alice ?<\/a>"},
+            {"comp": "Fiabilité", "q": "Une requête traverse un répartiteur, un serveur et une base, chacun disponible 99,9 % du temps. Quelle est à peu près la disponibilité de la chaîne ?", "opts": ["99,999 %", "99,9 %", "99,7 %", "97 %"], "correct": 2, "exp": "Elle a besoin des trois, les disponibilités se multiplient donc : 0,999 × 0,999 × 0,999 ≈ 0,997. Environ 26 heures d'arrêt par an, trois fois plus qu'un seul élément.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#redundancy/1\" style=\"color:inherit\">Anatomy : Redondance et bascule · Quelle disponibilité avec un seul de chaque ?<\/a>"},
+            {"comp": "Fiabilité", "q": "Vous avez deux serveurs et une base avec un suiveur, tous dans un seul centre de données. Qu'est-ce qui peut encore tout arrêter d'un coup ?", "opts": ["Un disque défaillant", "Un serveur qui plante", "Le suiveur qui prend du retard", "Une coupure de courant dans le bâtiment"], "correct": 3, "exp": "La redondance n'aide que si les copies tombent indépendamment. Électricité, réseau ou baies communs corrèlent les pannes, d'où la répartition entre zones de disponibilité.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#redundancy/4\" style=\"color:inherit\">Anatomy : Redondance et bascule · Des copies qui tombent ensemble<\/a>"},
+            {"comp": "Fiabilité", "q": "Après une bascule, le service est revenu en une minute et les deux dernières secondes d'écritures ont disparu. Qui est qui ?", "opts": ["RTO 2 secondes, RPO 1 minute", "RTO 1 minute, RPO 2 secondes", "Les deux décrivent le RTO", "Les deux décrivent le RPO"], "correct": 1, "exp": "Le RTO concerne le délai avant le retour du service, le RPO la quantité de données récentes perdues. La réplication asynchrone laisse le suiveur un peu en retard, et cet écart est le RPO.<br><br><b>Complété dans SysExpo.<\/b> En toute rigueur, RTO et RPO sont des objectifs fixés à l'avance. Ce qu'on constate après l'incident se compare à eux. <i>(ISO 22301, vocabulaire de la continuité d&#x27;activité)<\/i>", "srcLabel": "<a href=\"SysExpo_Anatomy.html#redundancy/7\" style=\"color:inherit\">Anatomy : Redondance et bascule · En combien de temps, et avec quelle perte ?<\/a>"},
+            {"comp": "Fiabilité", "q": "Une limite de 100 requêtes par minute est comptée par minute d'horloge, remise à zéro à :00. Que peut obtenir un client ?", "opts": ["200 requêtes en deux secondes, autour du changement de minute", "Rien : la limite tient", "100 requêtes chaque seconde", "Un nombre illimité après la première minute"], "correct": 0, "exp": "Un budget entier à 12:00:59 et un autre à 12:01:00. Une fenêtre glissante lisse ce bord, et un seau à jetons autorise une rafale contrôlée tout en plafonnant la moyenne.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#rate-limiting/4\" style=\"color:inherit\">Anatomy : Limitation de débit · Fenêtres ou seaux<\/a>"},
+            {"comp": "Fiabilité", "q": "Vous avez dix passerelles, chacune avec ses propres compteurs. Que se passe-t-il ?", "opts": ["Les clients sont limités dix fois trop", "Un client réparti sur toutes obtient jusqu'à dix fois sa limite", "Rien ne change", "Chaque requête est comptée deux fois"], "correct": 1, "exp": "Chaque passerelle ne voit qu'un dixième du trafic. Les compteurs vont dans un magasin rapide et partagé, avec une incrémentation atomique par requête.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#rate-limiting/5\" style=\"color:inherit\">Anatomy : Limitation de débit · Plusieurs passerelles, un seul budget<\/a>"},
+            {"comp": "Fiabilité", "q": "Le paiement est surchargé et échoue. Chaque appelant relance trois fois, immédiatement. Quel est l'effet ?", "opts": ["La charge est multipliée par quatre et le paiement reste à terre", "Il se rétablit plus vite", "Rien : les relances sont refusées", "La charge est divisée par deux"], "correct": 0, "exp": "Chaque échec devient quatre requêtes, au moment où le service peut le moins les encaisser. Attendez de façon exponentielle, ajoutez du hasard et plafonnez la part du trafic faite de relances.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#timeouts-retries/4\" style=\"color:inherit\">Anatomy : Délais et nouveaux essais · Les nouveaux essais deviennent une tempête<\/a>"},
+            {"comp": "Fiabilité", "q": "Un paiement réussit, mais la réponse se perd et l'appelant relance. Qu'est-ce qui évite un double débit ?", "opts": ["Un délai plus long", "Un disjoncteur", "L'attente exponentielle", "Une clé d'idempotence envoyée à chaque essai"], "correct": 3, "exp": "Le paiement enregistre le résultat sous cette clé. Quand elle revient, il renvoie ce résultat au lieu de débiter de nouveau : un seul débit, quel que soit le nombre de relances.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#timeouts-retries/8\" style=\"color:inherit\">Anatomy : Délais et nouveaux essais · Une relance ne doit pas débiter deux fois<\/a>"},
+            {"comp": "Fiabilité", "q": "Une dépendance est complètement arrêtée. Les délais sont en place, mais chaque appel perd encore 800 ms à le découvrir. Qu'est-ce qui aide ?", "opts": ["Plus de relances", "Un disjoncteur", "Un délai plus long", "Un pool de threads plus grand"], "correct": 1, "exp": "Passé un seuil d'échecs, il s'ouvre et fait échouer les appels instantanément. De temps en temps, il laisse passer un essai et se referme si celui-ci réussit.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#timeouts-retries/6\" style=\"color:inherit\">Anatomy : Délais et nouveaux essais · Le disjoncteur : cesser d'appeler un moment<\/a>"},
+            {"comp": "Fiabilité", "q": "Laquelle de ces situations mérite de réveiller quelqu'un ?", "opts": ["Le CPU d'un serveur au-dessus de 80 %", "Des commandes lentes qui consomment le budget d'erreur 14 fois trop vite", "Un serveur a redémarré", "Un disque a dépassé 50 %"], "correct": 1, "exp": "Alertez sur ce que ressentent les utilisateurs, mesuré par rapport à un SLO. Les causes comme le CPU sonnent sans cesse et ne veulent souvent rien dire, et l'on finit par ignorer l'alerte.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#observability/3\" style=\"color:inherit\">Anatomy : Observabilité · Alerter sur ce que les gens ressentent<\/a>"},
+            {"comp": "Fiabilité", "q": "Il est 3 h du matin. Les erreurs de commande sont montées à 6 %, et une configuration a changé deux minutes avant. Que faites-vous d'abord ?", "opts": ["Chercher la cause profonde", "Rédiger le post-mortem", "Annuler le changement", "Ajouter des serveurs"], "correct": 2, "exp": "On rétablit d'abord, on enquête ensuite. « Qu'est-ce qui a changé ? » est la première question de presque chaque incident, d'où l'intérêt d'afficher déploiements et configurations sur les tableaux de bord.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#observability/7\" style=\"color:inherit\">Anatomy : Observabilité · Cas : 3 h du matin, les erreurs s'envolent<\/a>"},
+            {"comp": "Architecture", "q": "Une équipe de cinq personnes lance un produit. Quelle architecture a le plus de sens ?", "opts": ["Un monolithe, idéalement avec des modules internes nets", "Des microservices dès le premier jour, pour grandir plus tard", "Un service par table de la base", "D'abord un maillage de services, puis les services"], "correct": 0, "exp": "Les microservices règlent un problème d'organisation : beaucoup d'équipes qui s'attendent. Une petite équipe profite d'appels directs, d'un seul déploiement et de traces complètes, et pourra sortir un module quand quelqu'un aura clairement besoin d'autonomie.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#microservices/10\" style=\"color:inherit\">Anatomy : Monolithe ou microservices · Lequel prendre ?<\/a>"},
+            {"comp": "Architecture", "q": "Douze services lisent les tables des autres, et chaque fonction oblige à en livrer cinq ensemble. Qu'a-t-on construit ?", "opts": ["Un monolithe modulaire", "Un monolithe distribué", "Un maillage de services", "Une saga chorégraphiée"], "correct": 1, "exp": "Des services à déployer ensemble forment un seul service : le coût réseau des microservices et le couplage du monolithe. Les frontières d'abord, le découpage ensuite.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#microservices/6\" style=\"color:inherit\">Anatomy : Monolithe ou microservices · Cas : le monolithe distribué<\/a>"},
+            {"comp": "Architecture", "q": "L'historique demande à Catalogue le nom du produit une fois par commande : 20 commandes, 20 appels. Quelle est la bonne correction ?", "opts": ["Une jointure entre les bases des deux services", "Un service Catalogue plus gros", "Une copie locale du nom et de la photo dans Commandes, tenue à jour par des événements", "Un délai plus long sur les appels"], "correct": 2, "exp": "Commandes garde les quelques champs affichés et les met à jour avec ProductUpdated. La page redevient une requête locale et marche même quand Catalogue est arrêté.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#microservices/8\" style=\"color:inherit\">Anatomy : Monolithe ou microservices · Garder une copie locale à lire<\/a>"},
+            {"comp": "Architecture", "q": "Commandes a les adresses IP de Paiement dans un fichier de configuration. Quel est le problème avec l'autoscaling ?", "opts": ["Aucun, si le fichier est juste au déploiement", "Les appels ralentissent avec le temps", "Paiement reçoit trop de trafic", "Les adresses se périment quand les instances sont remplacées"], "correct": 3, "exp": "Autoscaling, déploiements et plantages remplacent des instances plusieurs fois par jour. Un registre à battements garde la liste à jour sans que personne ne modifie un fichier.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#service-discovery/2\" style=\"color:inherit\">Anatomy : Découverte de services et passerelles · Les instances vont et viennent<\/a>"},
+            {"comp": "Architecture", "q": "Une instance s'inscrit dès que son processus démarre, et pendant 30 secondes un tiers des appels expire. Que manquait-il ?", "opts": ["Un contrôle de vivacité", "Des battements plus fréquents", "Un contrôle de disponibilité", "Une machine plus grosse"], "correct": 2, "exp": "Être en vie ne veut pas dire être prêt : ses connexions n'étaient pas ouvertes ni ses caches remplis. On ne l'inscrit qu'après un contrôle de disponibilité, et on augmente sa part peu à peu.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#service-discovery/8\" style=\"color:inherit\">Anatomy : Découverte de services et passerelles · Disponibilité, montée progressive et vidange<\/a>"},
+            {"comp": "Architecture", "q": "Un voyage réserve un vol et un hôtel, puis Voitures dit non. Avec une saga, que se passe-t-il ensuite ?", "opts": ["La base annule les trois", "Le vol et l'hôtel restent réservés", "Les compensations s'exécutent à l'envers : annuler l'hôtel, puis le vol", "Les trois services restent verrouillés jusqu'à une décision"], "correct": 2, "exp": "Chaque étape a validé seule, il n'y a donc rien à annuler au sens d'une base. Chacune a une action de compensation, exécutée dans l'ordre inverse.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#sagas/4\" style=\"color:inherit\">Anatomy : Sagas et transactions distribuées · La saga : valider pas à pas, défaire en cas d'échec<\/a>"},
+            {"comp": "Architecture", "q": "Dans quel ordre une saga doit-elle exécuter ses étapes ?", "opts": ["La plus difficile à défaire d'abord, pour en finir", "La moins chère d'abord", "Peu importe", "La plus susceptible d'échouer d'abord, la plus difficile à défaire en dernier"], "correct": 3, "exp": "Vérifiez la voiture avant de réserver quoi que ce soit, débitez la carte et envoyez l'e-mail en dernier. Une compensation est une nouvelle action : rembourser n'équivaut pas à n'avoir jamais débité.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#sagas/7\" style=\"color:inherit\">Anatomy : Sagas et transactions distribuées · Le revers : aucune isolation<\/a>"},
+            {"comp": "Architecture", "q": "L'appel d'une saga pour louer la voiture expire. Que sait-elle ?", "opts": ["La voiture n'est pas louée", "La voiture est louée", "Rien encore : interroger le service, ou relancer avec la même clé d'idempotence", "Le service Voitures est arrêté"], "correct": 2, "exp": "Un délai dépassé signifie que le résultat est inconnu. Compenser à l'aveugle pourrait annuler une réservation inexistante, ou en laisser une réelle. Toute étape distante a trois issues : réussie, échouée, inconnue.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#sagas/10\" style=\"color:inherit\">Anatomy : Sagas et transactions distribuées · Cas : un délai dépassé signifie « inconnu »<\/a>"},
+            {"comp": "Architecture", "q": "Un traitement nocturne compte les vues par vidéo. Quatre-vingt-dix-neuf reducers finissent en cinq minutes, un tourne trois heures. Pourquoi ?", "opts": ["Une vidéo virale envoie une énorme part des lignes à ce reducer", "Cette machine a un disque plus lent", "L'étape de shuffle est cassée", "Il faudrait plus de mappers"], "correct": 0, "exp": "Répartir par clé n'équilibre que si les clés le sont. Pré-additionnez dans chaque mapper avec un combiner, et salez la clé chaude pour l'étaler sur plusieurs reducers.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#batch-stream/4\" style=\"color:inherit\">Anatomy : Traitement par lots et en flux · Cas : une vidéo, un reducer épuisé<\/a>"},
+            {"comp": "Architecture", "q": "Un téléphone regarde des vidéos hors ligne à 12:04 et envoie les vues à 14:10. Dans quelle fenêtre un processeur de flux doit-il les compter ?", "opts": ["14:10, à leur arrivée", "12:04, au moment des faits", "Dans les deux", "Aucune : un événement tardif est écarté"], "correct": 1, "exp": "Les processeurs de flux raisonnent en heure de l'événement. Un filigrane décide quand une fenêtre est assez complète pour être publiée, et les retardataires la corrigent ensuite.<br><br><b>Complété dans SysExpo.<\/b> C'est le comportement voulu, à condition de le configurer : par défaut, Flink écarte un événement arrivé après le filigrane, sauf si l'on autorise un retard ou qu'on le détourne vers une sortie à part. <i>(Documentation Apache Flink, Allowed Lateness)<\/i>", "srcLabel": "<a href=\"SysExpo_Anatomy.html#batch-stream/9\" style=\"color:inherit\">Anatomy : Traitement par lots et en flux · Cas : événements tardifs et en double<\/a>"},
+            {"comp": "Sécurité", "q": "Quelle est la bonne façon de stocker un mot de passe ?", "opts": ["Chiffré, avec la clé dans l'application", "En empreinte SHA-256", "En empreinte salée argon2id ou bcrypt", "Tel quel, dans une table réservée aux administrateurs"], "correct": 2, "exp": "Une empreinte est à sens unique, un sel par compte différencie deux mots de passe identiques, et une fonction prévue pour cela est lente volontairement : environ 100 ms par essai. SHA-256 est rapide, une carte graphique en essaie des milliards par seconde.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#authentication/2\" style=\"color:inherit\">Anatomy : Authentification · Stocker une empreinte lente et salée<\/a>"},
+            {"comp": "Sécurité", "q": "Un robot essaie un milliard de couples e-mail et mot de passe volés sur votre formulaire. Vos empreintes sont parfaites. Pourquoi des milliers de comptes tombent-ils quand même ?", "opts": ["Les gens réutilisent leurs mots de passe, certains couples sont donc simplement justes", "Les empreintes ont été cassées", "Le robot a retrouvé les sels", "Des cookies de session ont été volés"], "correct": 0, "exp": "Le bourrage d'identifiants n'exige aucune faille dans votre code. Protégez le formulaire : limites par compte et par IP, contrôle des fuites connues à l'inscription, et second facteur.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#authentication/5\" style=\"color:inherit\">Anatomy : Authentification · Le bourrage d'identifiants<\/a>"},
+            {"comp": "Sécurité", "q": "Alice utilise des codes à usage unique et perd quand même son compte sur une fausse page. Comment ?", "opts": ["Le code a été deviné", "Son sel avait fuité", "Les codes ne protègent pas les connexions sur téléphone", "La fausse page a transmis mot de passe et code au vrai site en quelques secondes"], "correct": 3, "exp": "Tout ce qu'une personne peut lire et taper, une fausse page peut le demander et le relayer. Codes et validations arrêtent un mot de passe volé, pas un site qui transmet en direct.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#authentication/8\" style=\"color:inherit\">Anatomy : Authentification · Cas : une fausse page parfaite<\/a>"},
+            {"comp": "Sécurité", "q": "Pourquoi une passkey met-elle cette fausse page en échec ?", "opts": ["Elle est beaucoup plus longue qu'un mot de passe", "Elle expire en quelques secondes", "L'appareil ne signe que pour le vrai domaine, le faux site n'obtient donc rien", "Elle se tape dans une fenêtre séparée"], "correct": 2, "exp": "La signature est liée à shop.example. Sur shop-example.co, l'appareil n'a aucune passkey à proposer : rien à taper, rien à relayer. Et le serveur ne stocke que des clés publiques.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#authentication/9\" style=\"color:inherit\">Anatomy : Authentification · Passkeys : rien à taper, rien à voler<\/a>"},
+            {"comp": "Sécurité", "q": "Eve remplace /invoices/1042 par /invoices/1043 et voit la facture d'une autre entreprise. Elle était connectée. Que manquait-il ?", "opts": ["Vérifier que cette facture appartient à l'appelant", "Le chiffrement de la facture", "Un identifiant plus long", "Un second facteur à la connexion"], "correct": 0, "exp": "Savoir qui est quelqu'un ne dit pas ce qu'il peut voir. Chaque recherche doit être limitée à l'appelant. Des identifiants aléatoires gênent la devinette, sans remplacer le contrôle.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#authorization/2\" style=\"color:inherit\">Anatomy : Autorisation · Vérifier la propriété à chaque requête<\/a>"},
+            {"comp": "Sécurité", "q": "On demande un objet qui existe mais appartient à quelqu'un d'autre. Quel statut l'API doit-elle renvoyer ?", "opts": ["200, avec un corps vide", "403 Forbidden", "404 Not Found", "500"], "correct": 2, "exp": "Une 403 confirme que l'objet existe. Répondre comme pour un identifiant jamais utilisé ne révèle rien.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#authorization/2\" style=\"color:inherit\">Anatomy : Autorisation · Vérifier la propriété à chaque requête<\/a>"},
+            {"comp": "Sécurité", "q": "Le service Rapports se connecte à la base en administrateur, et on y découvre une injection SQL. Qu'est-ce qui détermine la gravité ?", "opts": ["La vitesse de la base", "Le nombre de rapports", "L'ancienneté du bug", "Ce que le compte du service a le droit de lire"], "correct": 3, "exp": "Les droits d'un composant définissent l'étendue des dégâts de ses bugs. Avec un compte en lecture seule limité à la vue des factures, ce bug ne livre au pire que ce que le service pouvait déjà lire.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#authorization/8\" style=\"color:inherit\">Anatomy : Autorisation · Cas : un service qui a toutes les clés<\/a>"},
+            {"comp": "Sécurité", "q": "Une sauvegarde est copiée depuis un espace public par erreur. TLS était partout. Pourquoi n'a-t-il servi à rien ?", "opts": ["TLS était mal configuré", "TLS protège les données en transit, pas sur disque", "L'espace était servi en HTTP", "Le certificat avait expiré"], "correct": 1, "exp": "Le chiffrement en transit s'arrête à l'arrivée des octets. Disques, instantanés et sauvegardes demandent un chiffrement au repos, avec les clés gardées ailleurs, dans un service de gestion de clés.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#encryption/5\" style=\"color:inherit\">Anatomy : Chiffrement et secrets · La sauvegarde volée<\/a>"},
+            {"comp": "Sécurité", "q": "On publie une clé d'API dans un dépôt public, on s'en aperçoit une minute après et on supprime la ligne. La clé est-elle sûre ?", "opts": ["Oui : la ligne a disparu", "Oui, si personne n'a dupliqué le dépôt", "Non : elle est dans l'historique et des robots cherchent les clés. La révoquer et en créer une autre", "Non, mais seulement jusqu'à la prochaine version"], "correct": 2, "exp": "Tout secret passé par git est compromis. Gardez-les dans un gestionnaire, et laissez des analyseurs dans la CI bloquer les commits qui ressemblent à des clés.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#encryption/8\" style=\"color:inherit\">Anatomy : Chiffrement et secrets · Cas : un secret dans le code<\/a>"},
+            {"comp": "Sécurité", "q": "Avec le chiffrement par enveloppe, comment changer la clé maîtresse qui protège des téraoctets ?", "opts": ["Réenvelopper les petites clés de données avec la nouvelle clé maîtresse", "Déchiffrer et rechiffrer toutes les données", "Impossible : la clé est fixée pour la vie des données", "Supprimer les anciennes sauvegardes"], "correct": 0, "exp": "Les données sont chiffrées par des clés de données, et seules celles-ci le sont par la clé maîtresse. Le renouvellement réécrit quelques kilo-octets de clés et ne touche jamais aux données.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#encryption/7\" style=\"color:inherit\">Anatomy : Chiffrement et secrets · Renouveler les clés sans tout rechiffrer<\/a>"},
+            {"comp": "Livraison", "q": "Où doit se trouver la plupart de vos tests ?", "opts": ["Au bout en bout, plus proche des usages", "Dans les tests unitaires, avec moins d'intégration et une poignée de bout en bout", "Dans des contrôles manuels avant chaque version", "En nombre égal à chaque niveau"], "correct": 1, "exp": "Les niveaux bas sont rapides, précis et bon marché à chaque changement. Placez chaque vérification aussi bas que possible. Une pyramide renversée est lente, instable et vite ignorée.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#testing/8\" style=\"color:inherit\">Anatomy : Tests · La pyramide des tests<\/a>"},
+            {"comp": "Livraison", "q": "Tous les tests unitaires passent, et la commande casse en production parce que le prestataire a renommé un champ. Pourquoi ne l'ont-ils pas vu ?", "opts": ["Ils étaient instables", "Ils étaient trop rapides pour le remarquer", "La doublure ne sait que ce qu'on lui a dit", "Ils utilisaient de mauvaises données"], "correct": 2, "exp": "Les doublures rendent les tests rapides et reproductibles, et peuvent s'écarter de la réalité sans bruit. Il faut aussi tester contre du réel : un test d'intégration ou le bac à sable du prestataire.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#testing/4\" style=\"color:inherit\">Anatomy : Tests · Des doublures remplacent le reste<\/a>"},
+            {"comp": "Livraison", "q": "La commande dépend de Stock, tenu par une autre équipe. Qu'est-ce qui détecte que Stock renomme in_stock, avant la livraison ?", "opts": ["Un test de contrat exécuté dans la chaîne de Stock", "Les tests unitaires de la commande", "Un test de charge", "Une relecture dans l'équipe de la commande"], "correct": 0, "exp": "La commande consigne ce qu'elle attend, et la build de Stock vérifie chaque changement par rapport à cela. La rupture échoue chez eux, avant d'atteindre qui que ce soit.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#testing/6\" style=\"color:inherit\">Anatomy : Tests · Tests de contrat : entre équipes<\/a>"},
+            {"comp": "Livraison", "q": "Un test échoue environ une fois sur vingt, et l'équipe a pris l'habitude de relancer. Quel est le vrai coût ?", "opts": ["Du calcul gaspillé", "Des builds plus lentes", "Aucun, puisqu'il passe en général", "Un vrai échec est relancé lui aussi, et ignoré"], "correct": 3, "exp": "Un test instable est pire que pas de test : il apprend à ne plus croire le rouge. Corrigez la cause, par exemple en attendant une condition et non un temps fixe, ou supprimez le test.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#testing/9\" style=\"color:inherit\">Anatomy : Tests · Cas : le test instable<\/a>"},
+            {"comp": "Livraison", "q": "La préproduction a testé l'image checkout:3f9c2a1. Qu'envoie-t-on en production ?", "opts": ["Une nouvelle build du même commit", "Exactement cette image, avec la configuration de production", "Le dernier commit de main", "Une build faite sur la machine du responsable"], "correct": 1, "exp": "Reconstruire peut prendre d'autres dépendances et donner un programme différent. On construit une fois et on promeut le même artefact : ce que vous avez testé est ce que vous livrez.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#cicd/4\" style=\"color:inherit\">Anatomy : CI/CD et déploiements · Construire une fois, promouvoir le même artefact<\/a>"},
+            {"comp": "Livraison", "q": "La v42 renomme la colonne name en full_name en une seule migration. Que se passe-t-il pendant le déploiement ?", "opts": ["Rien : la migration est atomique", "La v42 ne démarre pas", "Les serveurs encore en v41 demandent name et échouent", "La base refuse la migration"], "correct": 2, "exp": "Pendant tout déploiement, ancien et nouveau code tournent côte à côte sur la même base. On étend d'abord (ajouter la colonne, écrire dans les deux, compléter, changer les lectures) et on ne contracte que lorsque plus rien n'utilise l'ancienne.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#cicd/8\" style=\"color:inherit\">Anatomy : CI/CD et déploiements · Cas : la migration qui casse l'ancienne version<\/a>"},
+            {"comp": "Livraison", "q": "Une nouvelle version reçoit 5 % du trafic, ses erreurs sont comparées à l'ancienne, et elle est retirée automatiquement si elle est pire. De quoi s'agit-il ?", "opts": ["Un déploiement canari", "Un déploiement bleu-vert", "Une option activable", "Un déploiement progressif"], "correct": 0, "exp": "Un canari limite les dégâts à quelques utilisateurs et laisse la production faire le test. Le bleu-vert bascule tout le monde d'un coup, avec un retour très rapide.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#cicd/7\" style=\"color:inherit\">Anatomy : CI/CD et déploiements · Canari : essayer d'abord sur quelques-uns<\/a>"},
+            {"comp": "Livraison", "q": "La nouvelle page de commande tourne en production depuis deux semaines et personne ne l'a vue. Comment est-ce possible ?", "opts": ["Elle n'est qu'en préproduction", "Elle a échoué à son canari", "Elle attend sur les serveurs verts", "Elle a été déployée derrière une option éteinte"], "correct": 3, "exp": "Déployer place du code sur les serveurs, publier le montre. Une option sépare les deux décisions, et éteindre une fonction devient un réglage au lieu d'un déploiement.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#cicd/9\" style=\"color:inherit\">Anatomy : CI/CD et déploiements · Les options activables : déployer n'est pas publier<\/a>"},
+            {"comp": "Livraison", "q": "Quelles équipes cassent en général le moins la production ?", "opts": ["Celles qui livrent rarement et prudemment", "Celles qui livrent le plus souvent de petits changements", "Celles qui testent le plus à la main", "Celles qui ont les chaînes les plus longues"], "correct": 1, "exp": "Des études sur des milliers d'équipes montrent que vitesse et sûreté vont ensemble : un petit changement est facile à relire, facile à mettre en cause et rapide à annuler.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#cicd/10\" style=\"color:inherit\">Anatomy : CI/CD et déploiements · Mesurer la livraison elle-même<\/a>"},
+            {"comp": "Systèmes complets", "q": "Laquelle est une décision de conception générale ?", "opts": ["Quel index reçoit la table des commandes", "Si Commandes prévient Livreurs par un appel ou par un événement", "Entre quels états une commande peut passer", "Ce que fait le code quand un paiement expire"], "correct": 1, "exp": "La conception générale décide des parties et de leurs liens. Les trois autres concernent l'intérieur d'une boîte : ses tables, ses états et ses cas limites.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#hld-lld/2\" style=\"color:inherit\">Anatomy : Conception générale et détaillée · La conception générale : la carte<\/a>"},
+            {"comp": "Systèmes complets", "q": "On vous demande de concevoir une application de livraison de repas. Par quoi commencez-vous ?", "opts": ["Le diagramme de classes du service Commandes", "Le schéma de la base", "Les besoins et les ordres de grandeur", "Le choix du broker de messages"], "correct": 2, "exp": "De haut en bas : que doit-il faire, en quelle quantité, et qu'est-ce qui compte le plus. Les chiffres choisissent la conception et désignent la ou les deux zones à approfondir.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#hld-lld/7\" style=\"color:inherit\">Anatomy : Conception générale et détaillée · Cas : concevoir au mauvais niveau<\/a>"},
+            {"comp": "Systèmes complets", "q": "Un raccourcisseur sert 100 redirections par lien créé, et un lien ne change jamais. Qu'est-ce que cela suggère d'abord ?", "opts": ["Un cache devant les recherches", "Partitionner les écritures", "Une cohérence plus forte en lecture", "Une file devant les redirections"], "correct": 0, "exp": "Beaucoup de lectures et des données immuables, c'est le cas idéal pour un cache : environ 90 % des redirections s'arrêtent là, et il n'y a presque rien à invalider.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-url-shortener/7\" style=\"color:inherit\">Anatomy : Concevoir un raccourcisseur d'URL · Les lectures dominent : les mettre en cache<\/a>"},
+            {"comp": "Systèmes complets", "q": "Pourquoi ne pas prendre les sept premiers caractères d'une empreinte de l'URL comme code court ?", "opts": ["Hacher est trop lent pour 40 écritures par seconde", "Une empreinte ne peut pas être une clé primaire", "Sept caractères, c'est trop long", "Des URL différentes se heurtent bien plus tôt que l'intuition ne le dit"], "correct": 3, "exp": "Avec 3 500 milliards de codes possibles, la première collision arrive vers deux millions de liens : le paradoxe des anniversaires. Un numéro unique en base 62 ne demande aucune vérification.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-url-shortener/4\" style=\"color:inherit\">Anatomy : Concevoir un raccourcisseur d'URL · D'où viennent les codes ? Essayons une empreinte<\/a>"},
+            {"comp": "Systèmes complets", "q": "Beaucoup de raccourcisseurs répondent 302 plutôt que 301. Pourquoi ?", "opts": ["Une 302 est plus rapide pour le navigateur", "Une 301 ne peut pas être mise en cache", "Avec une 301, le navigateur retient la réponse : plus de comptage ni de modification possible", "Une 302 est plus sûre"], "correct": 2, "exp": "Une redirection permanente est la requête la moins chère, puisqu'elle ne vous revient jamais. C'est aussi le problème : ni statistiques, ni modification, ni expiration pour cette personne.<br><br><b>Complété dans SysExpo.<\/b> La question d'origine dit « la plupart ». Bitly, par exemple, répond en 301. Avec un en-tête Cache-Control court, une 301 préserve elle aussi le comptage. <i>(Wikipédia, Bitly ; RFC 9111)<\/i>", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-url-shortener/8\" style=\"color:inherit\">Anatomy : Concevoir un raccourcisseur d'URL · Quelle redirection : 301 ou 302 ?<\/a>"},
+            {"comp": "Systèmes complets", "q": "On ouvre le fil 40 fois pour une publication écrite, et chacun suit 200 comptes. Où faire le travail de construction ?", "opts": ["À la lecture, pour que rien ne se périme", "À l'écriture : ajouter chaque publication aux listes des abonnés", "Dans l'application, sur le téléphone", "Dans un traitement nocturne"], "correct": 1, "exp": "Tirer coûte 23 000 × 200 = 4,6 millions de recherches par seconde. Pousser coûte 600 × 200 = 120 000 petites écritures en cache. Quand les lectures dominent, on déplace le travail vers l'écriture.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-news-feed/5\" style=\"color:inherit\">Anatomy : Concevoir un fil d'actualité · Inverser : distribuer à l'écriture<\/a>"},
+            {"comp": "Systèmes complets", "q": "Une vedette suivie par 50 millions de personnes publie, et la diffusion dure plus de huit minutes. Que font les grands systèmes ?", "opts": ["Ajouter des workers de diffusion", "Plafonner le nombre d'abonnés", "Repasser tous les comptes en mode pull", "Ne pas diffuser ces comptes, et fusionner leurs publications à la lecture"], "correct": 3, "exp": "Un hybride, coupé selon la dimension déséquilibrée : push pour les comptes ordinaires, pull pour les quelques-uns à millions d'abonnés. Quelques recherches de plus par lecture remplacent 50 millions d'écritures par publication.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-news-feed/8\" style=\"color:inherit\">Anatomy : Concevoir un fil d'actualité · Hybride : pousser pour la plupart, tirer pour les célèbres<\/a>"},
+            {"comp": "Systèmes complets", "q": "Dans une messagerie, quand le serveur doit-il dire « envoyé ✓ » ?", "opts": ["Après avoir enregistré durablement le message", "Dès que le message arrive", "Après lecture par le destinataire", "Après l'envoi de la notification"], "correct": 0, "exp": "Enregistrer, puis livrer. Un message seulement en mémoire disparaît si un serveur plante en pleine livraison. La livraison en direct est une optimisation posée sur « enregistrer, puis synchroniser ».", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-chat/6\" style=\"color:inherit\">Anatomy : Concevoir une messagerie · Écrire avant de transmettre<\/a>"},
+            {"comp": "Systèmes complets", "q": "Qu'est-ce qui doit décider de l'ordre des messages d'une conversation ?", "opts": ["L'horodatage du téléphone de l'expéditeur", "L'ordre de transmission par les passerelles", "Un numéro de séquence attribué par le serveur à l'enregistrement", "L'horloge du destinataire"], "correct": 2, "exp": "Les horloges des téléphones divergent. L'ordre est décidé une fois, par le serveur, au moment d'enregistrer. Ce numéro sert aussi de curseur de synchronisation : « j'ai la conversation 88 jusqu'au n° 41 ».", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-chat/6\" style=\"color:inherit\">Anatomy : Concevoir une messagerie · Écrire avant de transmettre<\/a>"},
+            {"comp": "Systèmes complets", "q": "Une passerelle qui tenait 200 000 connexions plante. Les messages sont enregistrés avant livraison. Que faut-il encore prévoir ?", "opts": ["Des messages perdus", "Une tempête de reconnexions sur les passerelles restantes", "Des messages dans le désordre", "Des comptes en double"], "correct": 1, "exp": "Rien n'est perdu, mais 200 000 applications reviennent dans la même seconde. Elles attendent de façon exponentielle avec une part de hasard, le répartiteur les distribue, et chacune se synchronise depuis son curseur.", "srcLabel": "<a href=\"SysExpo_Anatomy.html#design-chat/11\" style=\"color:inherit\">Anatomy : Concevoir une messagerie · Cas : une passerelle tombe<\/a>"}
+        ];
+        function melanger() {
+            for (let i = QUESTIONS.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [QUESTIONS[i], QUESTIONS[j]] = [QUESTIONS[j], QUESTIONS[i]];
+            }
+        }
+        melanger();
+
+        // === LOGIQUE QCM ===
+        function isCorrectAnswer(item, ans) {
+            if (item.type === "multi") {
+                if (!Array.isArray(ans) || ans.length === 0) return false;
+                return ans.slice().sort().join(",") === item.correct.slice().sort().join(",");
+            }
+            return ans === item.correct;
+        }
+
+        let current = 0;
+        let answers = new Array(QUESTIONS.length).fill(null);
+        let locked = false;
+        let multiSelected = new Set();
+
+        const screenIntro = document.getElementById("screenIntro");
+        const screenQuiz = document.getElementById("screenQuiz");
+        const screenResults = document.getElementById("screenResults");
+        const topbar = document.getElementById("topbar");
+
+        document.getElementById("startBtn").addEventListener("click", () => {
+            screenIntro.classList.add("hidden");
+            screenQuiz.classList.remove("hidden");
+            topbar.classList.remove("hidden");
+            renderQuestion();
+        });
+
+        function renderQuestion() {
+            locked = false;
+            multiSelected = new Set();
+            const item = QUESTIONS[current];
+            const isMulti = item.type === "multi";
+            document.getElementById("compChip").textContent = item.comp;
+            document.getElementById("qNumLabel").textContent = "Q" + (current + 1) + "/" + QUESTIONS.length;
+            document.getElementById("qText").innerHTML = item.q;
+            document.getElementById("qHint").textContent = isMulti ? "Plusieurs réponses possibles : sélectionnez-les puis cliquez sur Valider." : "";
+            document.getElementById("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+            document.getElementById("progressText").textContent = "Question " + (current + 1) + "/" + QUESTIONS.length;
+            const scoreSoFar = answers.filter((a, i) => a !== null && isCorrectAnswer(QUESTIONS[i], a)).length;
+            document.getElementById("scoreLiveText").textContent = "Score provisoire : " + scoreSoFar;
+
+            const explainBox = document.getElementById("explainBox");
+            explainBox.classList.remove("show");
+            explainBox.innerHTML = "";
+
+            const wrap = document.getElementById("optsWrap");
+            wrap.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E", "F", "G"];
+            item.opts.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "opt";
+                btn.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+                btn.addEventListener("click", () => isMulti ? toggleMulti(idx, btn) : selectAnswer(idx));
+                wrap.appendChild(btn);
+            });
+
+            const validateBtn = document.getElementById("validateBtn");
+            if (isMulti) { validateBtn.classList.remove("hidden");
+                validateBtn.disabled = true; } else { validateBtn.classList.add("hidden"); }
+
+            document.getElementById("nextBtn").disabled = true;
+            document.getElementById("nextBtn").textContent = (current === QUESTIONS.length - 1) ? "Voir mon bilan →" : "Question suivante →";
+        }
+
+        function toggleMulti(idx, btn) {
+            if (locked) return;
+            if (multiSelected.has(idx)) { multiSelected.delete(idx);
+                btn.classList.remove("selected"); } else { multiSelected.add(idx);
+                btn.classList.add("selected"); }
+            document.getElementById("validateBtn").disabled = multiSelected.size === 0;
+        }
+
+        document.getElementById("validateBtn").addEventListener("click", () => {
+            if (locked || multiSelected.size === 0) return;
+            locked = true;
+            const item = QUESTIONS[current];
+            answers[current] = Array.from(multiSelected);
+            const correctSet = new Set(item.correct);
+            const opts = document.querySelectorAll("#optsWrap .opt");
+            opts.forEach((el, i) => {
+                el.classList.add("disabled");
+                const wasSelected = multiSelected.has(i);
+                const isCorrectOpt = correctSet.has(i);
+                if (isCorrectOpt && wasSelected) el.classList.add("correct");
+                else if (isCorrectOpt && !wasSelected) el.classList.add("missed");
+                else if (!isCorrectOpt && wasSelected) el.classList.add("incorrect");
+            });
+            const ok = isCorrectAnswer(item, answers[current]);
+            const explainBox = document.getElementById("explainBox");
+            explainBox.innerHTML = (ok ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incomplète ou incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+            explainBox.classList.add("show");
+            document.getElementById("validateBtn").classList.add("hidden");
+            document.getElementById("nextBtn").disabled = false;
+        });
+
+        function selectAnswer(idx) {
+            if (locked) return;
+            locked = true;
+            answers[current] = idx;
+            const item = QUESTIONS[current];
+            const opts = document.querySelectorAll("#optsWrap .opt");
+            opts.forEach((el, i) => {
+                el.classList.add("disabled");
+                if (i === item.correct) el.classList.add("correct");
+                if (i === idx && idx !== item.correct) el.classList.add("incorrect");
+                if (i === idx) el.classList.add("selected");
+            });
+            const explainBox = document.getElementById("explainBox");
+            explainBox.innerHTML = (idx === item.correct ? "<b>✓ Bonne réponse.</b> " : "<b>✗ Réponse incorrecte.</b> ") + item.exp + '<span class="src">' + item.srcLabel + '</span>';
+            explainBox.classList.add("show");
+            document.getElementById("nextBtn").disabled = false;
+        }
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            current++;
+            if (current >= QUESTIONS.length) {
+                showResults();
+            } else {
+                renderQuestion();
+            }
+        });
+
+        function showResults() {
+            screenQuiz.classList.add("hidden");
+            topbar.classList.add("hidden");
+            screenResults.classList.remove("hidden");
+
+            const total = QUESTIONS.length;
+            const score = answers.filter((a, i) => isCorrectAnswer(QUESTIONS[i], a)).length;
+            const pct = Math.round(score / total * 100);
+
+            document.getElementById("scoreVal").textContent = score;
+            const circumference = 339;
+            const offset = circumference - (pct / 100) * circumference;
+            document.getElementById("gaugeCircle").style.strokeDashoffset = offset;
+
+            let levelLabel, levelDesc, levelColorVar;
+            if (pct >= 90) { levelLabel = "Conception maîtrisée";
+                levelDesc = "Maîtrise solide : toute la conception de systèmes.";
+                levelColorVar = "success"; } else if (pct >= 75) { levelLabel = "Bon niveau, quelques révisions ciblées";
+                levelDesc = "Reprenez les thèmes où le score est plus bas.";
+                levelColorVar = "success"; } else if (pct >= 60) { levelLabel = "Niveau correct, à consolider";
+                levelDesc = "Certaines notions restent fragiles. Révisez le corrigé.";
+                levelColorVar = "warning"; } else if (pct >= 40) { levelLabel = "Fragile : travail de fond requis";
+                levelDesc = "Trop d'écarts. Reprenez les fiches de l'Anatomy méthodiquement.";
+                levelColorVar = "danger"; } else { levelLabel = "À reprendre depuis le début";
+                levelDesc = "Revoyez l'ensemble (toute la conception de systèmes) avant de retenter ce QCM.";
+                levelColorVar = "danger"; }
+
+            const badge = document.getElementById("levelBadge");
+            badge.textContent = levelLabel;
+            badge.style.background = "var(--" + levelColorVar + "-dim, var(--surface-2))";
+            badge.style.color = "var(--" + levelColorVar + ")";
+            badge.style.border = "1px solid var(--" + levelColorVar + ")";
+            document.getElementById("levelDesc").textContent = levelDesc;
+
+            const comps = COMPS;
+            const compStats = {};
+            comps.forEach(c => {
+                const idxs = QUESTIONS.map((q, i) => q.comp === c ? i : -1).filter(i => i >= 0);
+                const correctCount = idxs.filter(i => isCorrectAnswer(QUESTIONS[i], answers[i])).length;
+                compStats[c] = { correct: correctCount, total: idxs.length, pct: Math.round(correctCount / idxs.length *
+                        100) };
+            });
+
+            const barsWrap = document.getElementById("compBars");
+            barsWrap.innerHTML = "";
+            comps.forEach(c => {
+                const s = compStats[c];
+                const color = s.pct >= 75 ? "var(--success)" : s.pct >= 50 ? "var(--warning)" : "var(--danger)";
+                const row = document.createElement("div");
+                row.className = "barrow";
+                row.innerHTML = '<span class="lbl">' + c + '</span>' +
+                    '<span class="track"><span class="fill" style="width:' + s.pct + '%; background:' + color +
+                    ';"></span></span>' +
+                    '<span class="pct">' + s.correct + "/" + s.total + '</span>';
+                barsWrap.appendChild(row);
+            });
+
+            const sorted = comps.slice().sort((a, b) => compStats[b].pct - compStats[a].pct);
+            const strengths = sorted.filter(c => compStats[c].pct >= 65);
+            const weaknesses = sorted.filter(c => compStats[c].pct < 65);
+            const strengthsList = document.getElementById("strengthsList");
+            const weaknessesList = document.getElementById("weaknessesList");
+            strengthsList.innerHTML = "";
+            weaknessesList.innerHTML = "";
+            if (strengths.length === 0) {
+                strengthsList.innerHTML = "<li>Aucun thème au-dessus de 65% pour l'instant.</li>";
+            } else {
+                strengths.forEach(c => { const li = document.createElement("li");
+                    li.textContent = c + " (" + compStats[c].pct + "%)";
+                    strengthsList.appendChild(li); });
+            }
+            if (weaknesses.length === 0) {
+                weaknessesList.innerHTML = "<li>Aucune faiblesse marquée — tous les thèmes sont à 65% ou plus.</li>";
+            } else {
+                weaknesses.forEach(c => { const li = document.createElement("li");
+                    li.textContent = c + " (" + compStats[c].pct + "%)";
+                    weaknessesList.appendChild(li); });
+            }
+
+            renderReview("all");
+            document.querySelectorAll(".filterbtn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filterbtn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderReview(btn.dataset.f);
+                });
+            });
+        }
+
+        function renderReview(filter) {
+            const list = document.getElementById("reviewList");
+            list.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E", "F", "G"];
+            QUESTIONS.forEach((item, i) => {
+                const ans = answers[i];
+                const isCorrect = isCorrectAnswer(item, ans);
+                if (filter === "wrong" && isCorrect) return;
+                if (COMPS.includes(filter) &&
+                    item.comp !== filter) return;
+                const div = document.createElement("div");
+                div.className = "reviewitem " + (isCorrect ? "right" : "wrong");
+                let yourAnswerText;
+                if (ans === null || (Array.isArray(ans) && ans.length === 0)) yourAnswerText = "(sans réponse)";
+                else if (Array.isArray(ans)) yourAnswerText = ans.slice().sort().map(x => letters[x] + ". " + item.opts[x])
+                    .join(" ; ");
+                else yourAnswerText = letters[ans] + ". " + item.opts[ans];
+                let correctText;
+                if (Array.isArray(item.correct)) correctText = item.correct.slice().sort().map(x => letters[x] + ". " + item
+                    .opts[x]).join(" ; ");
+                else correctText = letters[item.correct] + ". " + item.opts[item.correct];
+                div.innerHTML =
+                    '<div class="rtop"><span class="chip">' + item.comp + (item.type === "multi" ? " · choix multiples" :
+                        "") + '</span><span class="chip">' + (isCorrect ? "Correct" : "Erreur") + '</span></div>' +
+                    '<div class="rq">' + (i + 1) + ". " + item.q + '</div>' +
+                    '<div class="ryour" style="color:' + (isCorrect ? "var(--success)" : "var(--danger)") +
+                    '">Votre réponse : ' + yourAnswerText + '</div>' +
+                    (isCorrect ? "" : '<div class="rcorrect">Bonne réponse : ' + correctText + '</div>') +
+                    '<div class="rexp">' + item.exp + '</div>' +
+                    '<div class="rsrc">' + item.srcLabel + '</div>';
+                list.appendChild(div);
+            });
+        }
+
+        document.getElementById("restartBtn").addEventListener("click", () => {
+            current = 0;
+            melanger();
+            answers = new Array(QUESTIONS.length).fill(null);
+            screenResults.classList.add("hidden");
+            screenIntro.classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SysExpo : portail de la conception de systèmes</title>
+    <meta name="description" content="Apprendre la conception de systèmes : 40 notions animées, 5 architectures, 14 ateliers, 9 fiches et 83 questions corrigées." />
+    <style>
+        /* === STYLES === */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1413;
+                --surface: #101c1b;
+                --surface-2: #16211f;
+                --ink: #e7eeec;
+                --ink-soft: #9fb0ac;
+                --line: #24332f;
+                --accent: #3fc2b9;
+                --accent-ink: #bff3ee;
+                --accent-dim: #1c3a38;
+                --shadow: 0 12px 32px -16px rgba(0, 0, 0, .55);
+            }
+        }
+        :root {
+            --bg: #f3f6f4;
+            --surface: #ffffff;
+            --surface-2: #e9edeb;
+            --ink: #142221;
+            --ink-soft: #526460;
+            --line: #d9e1de;
+            --accent: #0e7c86;
+            --accent-ink: #063c42;
+            --accent-dim: #dcefee;
+            --success: #2e8b57;
+            --success-dim: #e3f3e8;
+            --danger: #c1443b;
+            --danger-dim: #fbe7e5;
+            --warning: #a3701f;
+            --warning-dim: #f7ecda;
+            --shadow: 0 12px 32px -18px rgba(20, 40, 38, .28);
+            --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+            --font-sans: "Segoe UI", "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .wrap {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 28px 20px;
+            width: 100%;
+        }
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin: 0 0 10px;
+        }
+        h1 {
+            font-size: clamp(28px, 5vw, 38px);
+            line-height: 1.15;
+            margin: 0 0 8px;
+            text-wrap: balance;
+            letter-spacing: -.01em;
+        }
+        .subtitle {
+            color: var(--ink-soft);
+            font-size: 17px;
+            margin: 0 0 28px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 28px 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            font-size: 18px;
+            margin: 0 0 6px;
+        }
+        .card p {
+            color: var(--ink-soft);
+            margin: 0 0 14px;
+            font-size: 14px;
+        }
+        .qcm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .qcm-card {
+            background: var(--surface-2);
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 20px 22px;
+            cursor: pointer;
+            transition: border-color .25s, transform .15s, box-shadow .25s;
+            text-align: left;
+        }
+        .qcm-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+        }
+        .qcm-card .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 100px;
+            background: var(--accent-dim);
+            color: var(--accent-ink);
+            margin-bottom: 8px;
+        }
+        .qcm-card .title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+        .qcm-card .desc {
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin-bottom: 10px;
+        }
+        .qcm-card .meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--ink-soft);
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .qcm-card .meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .qcm-card .meta .num {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .qcm-card .tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 100px;
+            background: var(--line);
+            color: var(--ink-soft);
+            margin-right: 4px;
+        }
+        .qcm-card .tag.highlight {
+            background: var(--accent);
+            color: var(--surface);
+        }
+        .footer-note {
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-family: var(--font-mono);
+            text-align: center;
+            margin-top: 24px;
+        }
+        .badge-strip {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .badge-strip .pill {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            padding: 2px 10px;
+            border-radius: 100px;
+            background: var(--surface-2);
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+        }
+        .badge-strip .pill.active {
+            background: var(--accent-dim);
+            color: var(--accent-ink);
+            border-color: var(--accent);
+        }
+        .divider {
+            border: 0;
+            border-top: 1px solid var(--line);
+            margin: 18px 0 22px;
+        }
+        @media (max-width: 600px) {
+            .qcm-grid {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 20px 18px;
+            }
+        }
+    </style>
+<!-- sysexpo-theme --><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet"><style id="sysexpo-theme">
+:root{--nx-bg:#080812;--nx-bg2:#0d0d1e;--nx-bg3:#12122a;--nx-border:rgba(100,140,200,.18);--nx-border2:rgba(100,140,200,.35);--nx-p:#4af2c8;--nx-text:#c8d5e0;--nx-text2:#8899aa;--nx-text3:#445566;--nx-textb:#eef4ff;color-scheme:dark}
+html{background:#080812}
+body{min-height:100vh;background-attachment:fixed!important;}
+body{background:radial-gradient(ellipse at 20% 0%,rgba(74,242,200,.06),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(168,85,247,.06),transparent 50%),var(--nx-bg)!important;color:var(--nx-text)}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#a855f7,#4af2c8,#ec4899);opacity:.85;pointer-events:none}
+h1,h2,h3{font-family:'Orbitron',sans-serif!important;letter-spacing:.04em}
+::selection{background:rgba(74,242,200,.25)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:var(--nx-bg)}::-webkit-scrollbar-thumb{background:var(--nx-border2);border-radius:3px}
+
+:root,:root[data-theme="dark"],:root[data-theme="light"]{
+ --bg:#080812;--surface:#0d0d1e;--surface-2:#12122a;--ink:#c8d5e0;--ink-soft:#8899aa;--line:rgba(100,140,200,.22);
+ --accent:#4af2c8;--accent-ink:#eef4ff;--accent-dim:rgba(74,242,200,.12);
+ --success:#22c55e;--success-dim:rgba(34,197,94,.13);--danger:#ef4444;--danger-dim:rgba(239,68,68,.13);--warning:#eab308;--warning-dim:rgba(234,179,8,.13);
+ --shadow:0 0 0 1px rgba(100,140,200,.12),0 14px 40px -18px rgba(0,0,0,.8);
+ --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--font-sans:'JetBrains Mono',ui-monospace,Consolas,monospace}
+/* ---- palette complète de l'Anatomy ---- */
+:root{--z1:#ef4444;--z2:#f97316;--z3:#eab308;--z4:#22c55e;--z5:#06b6d4;--z6:#a855f7;--z7:#4af2c8;--z8:#ec4899}
+/* portail : une couleur de zone par module, comme les couches de l'Anatomy */
+.qcm-grid>.qcm-card:nth-child(1){--zc:#ef4444}.qcm-grid>.qcm-card:nth-child(2){--zc:#22c55e}.qcm-grid>.qcm-card:nth-child(3){--zc:#a855f7}
+.qcm-grid>.qcm-card:nth-child(4){--zc:#eab308}.qcm-grid>.qcm-card:nth-child(5){--zc:#4af2c8}.qcm-grid>.qcm-card:nth-child(6){--zc:#ec4899}
+.qcm-card{border:1px solid rgba(100,140,200,.18)!important;border-left:3px solid var(--zc)!important;background:linear-gradient(180deg,#12122a,#0d0d1e)!important}
+.qcm-card:hover{border-color:var(--zc)!important;box-shadow:0 0 24px -8px var(--zc)!important}
+.qcm-card .badge{background:color-mix(in srgb,var(--zc) 14%,transparent)!important;color:var(--zc)!important;border:1px solid color-mix(in srgb,var(--zc) 40%,transparent)}
+.qcm-card .title{color:#eef4ff!important}
+.qcm-card .num{color:var(--zc)!important}
+.qcm-card .tag{background:transparent!important;border:1px solid rgba(100,140,200,.3)!important;color:#8899aa!important}
+.qcm-card .tag.highlight{background:color-mix(in srgb,var(--zc) 14%,transparent)!important;border-color:color-mix(in srgb,var(--zc) 45%,transparent)!important;color:var(--zc)!important}
+.badge-strip .pill:nth-child(8n+1){--pc:#4af2c8}.badge-strip .pill:nth-child(8n+2){--pc:#ef4444}.badge-strip .pill:nth-child(8n+3){--pc:#f97316}.badge-strip .pill:nth-child(8n+4){--pc:#22c55e}
+.badge-strip .pill:nth-child(8n+5){--pc:#06b6d4}.badge-strip .pill:nth-child(8n+6){--pc:#a855f7}.badge-strip .pill:nth-child(8n+7){--pc:#ec4899}.badge-strip .pill:nth-child(8n+8){--pc:#eab308}
+.badge-strip .pill{background:transparent!important;border:1px solid color-mix(in srgb,var(--pc) 45%,transparent)!important;color:var(--pc)!important}
+.badge-strip .pill.active{background:color-mix(in srgb,var(--pc) 15%,transparent)!important}
+.eyebrow{color:#4af2c8!important;text-shadow:0 0 18px rgba(74,242,200,.35)}
+/* QCM : boutons comme la barre d'outils de l'Anatomy */
+button.primary{background:transparent!important;color:#4af2c8!important;border:1px solid rgba(74,242,200,.5)!important;box-shadow:0 0 18px -8px rgba(74,242,200,.6)!important;text-transform:uppercase;letter-spacing:.12em;font-size:12px!important}
+button.primary:hover{background:rgba(74,242,200,.1)!important}
+button.ghost{background:transparent!important;color:#8899aa!important;border:1px solid rgba(100,140,200,.35)!important;text-transform:uppercase;letter-spacing:.12em;font-size:12px!important}
+button.ghost:hover{color:#eef4ff!important;border-color:rgba(100,140,200,.6)!important}
+#validateBtn{color:#a855f7!important;border-color:rgba(168,85,247,.5)!important;box-shadow:0 0 18px -8px rgba(168,85,247,.6)!important}
+#validateBtn:hover{background:rgba(168,85,247,.1)!important}
+/* compétences : couleurs de zones */
+.grid4>.comp-tile:nth-child(8n+1){--zc:#ef4444}.grid4>.comp-tile:nth-child(8n+2){--zc:#f97316}.grid4>.comp-tile:nth-child(8n+3){--zc:#eab308}.grid4>.comp-tile:nth-child(8n+4){--zc:#22c55e}
+.grid4>.comp-tile:nth-child(8n+5){--zc:#06b6d4}.grid4>.comp-tile:nth-child(8n+6){--zc:#a855f7}.grid4>.comp-tile:nth-child(8n+7){--zc:#4af2c8}.grid4>.comp-tile:nth-child(8n+8){--zc:#ec4899}
+.comp-tile{border-left:3px solid var(--zc,#4af2c8)!important}
+.comp-tile .tag{color:var(--zc,#4af2c8)!important}
+.chip{color:#06b6d4!important;border-color:rgba(6,182,212,.4)!important;background:rgba(6,182,212,.08)!important}
+.qnum{color:#a855f7!important}
+.opt .letter{border-color:rgba(100,140,200,.35)!important;color:#8899aa!important}
+.opt:hover{border-color:rgba(74,242,200,.4)!important}
+.opt.selected{border-color:#4af2c8!important;background:rgba(74,242,200,.08)!important}
+.opt.selected .letter{background:#4af2c8!important;color:#080812!important;border-color:#4af2c8!important}
+.opt.correct{border-color:#22c55e!important;background:rgba(34,197,94,.1)!important}
+.opt.incorrect{border-color:#ef4444!important;background:rgba(239,68,68,.1)!important}
+.opt.missed{border-color:#eab308!important;background:rgba(234,179,8,.1)!important}
+.opt.missed .letter{background:#eab308!important;color:#080812!important;border-color:#eab308!important}
+.explain{border-left:3px solid #06b6d4!important;background:rgba(6,182,212,.07)!important}
+.explain .src{color:#a855f7!important}
+.qhint{color:#eab308!important}
+/* résultats */
+.scoregauge .num .val{color:#4af2c8!important;font-family:'Orbitron',sans-serif;text-shadow:0 0 20px rgba(74,242,200,.4)}
+.level-badge{border:1px solid rgba(168,85,247,.45)!important;color:#a855f7!important;background:rgba(168,85,247,.1)!important}
+.barrow:nth-of-type(8n+1){--zc:#ef4444}.barrow:nth-of-type(8n+2){--zc:#f97316}.barrow:nth-of-type(8n+3){--zc:#eab308}.barrow:nth-of-type(8n+4){--zc:#22c55e}
+.barrow:nth-of-type(8n+5){--zc:#06b6d4}.barrow:nth-of-type(8n+6){--zc:#a855f7}.barrow:nth-of-type(8n+7){--zc:#4af2c8}.barrow:nth-of-type(8n+8){--zc:#ec4899}
+.barrow .fill{background:var(--zc,#4af2c8)!important;box-shadow:0 0 10px -2px var(--zc,#4af2c8)}
+.barrow .track{background:#12122a!important}
+.verdict-box.good{border-color:rgba(34,197,94,.4)!important;background:rgba(34,197,94,.07)!important}.verdict-box.good .vt{color:#22c55e!important}
+.verdict-box.bad{border-color:rgba(239,68,68,.4)!important;background:rgba(239,68,68,.07)!important}.verdict-box.bad .vt{color:#ef4444!important}
+.filterbtn{border-color:rgba(100,140,200,.3)!important;color:#8899aa!important;background:transparent!important}
+.filterbtn.active{border-color:#ec4899!important;color:#ec4899!important;background:rgba(236,72,153,.1)!important}
+.reviewitem.right{border-left:3px solid #22c55e!important}.reviewitem.wrong{border-left:3px solid #ef4444!important}
+.reviewitem .rcorrect{color:#22c55e!important}.reviewitem .rsrc{color:#a855f7!important}
+#progressFill{background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#a855f7,#4af2c8,#ec4899)!important;background-size:100vw 100%!important;box-shadow:0 0 12px -2px rgba(74,242,200,.6)}
+#gaugeCircle{stroke:#4af2c8!important;filter:drop-shadow(0 0 6px rgba(74,242,200,.6))}
+#scoreLiveText{color:#22c55e!important}
+#restartBtn{color:#ef4444!important;border-color:rgba(239,68,68,.45)!important}
+.reviewitem.wrong .rtop .chip:last-child{color:#ef4444!important;border-color:rgba(239,68,68,.45)!important;background:rgba(239,68,68,.1)!important}
+.reviewitem.right .rtop .chip:last-child{color:#22c55e!important;border-color:rgba(34,197,94,.45)!important;background:rgba(34,197,94,.1)!important}
+.qcm-grid>.qcm-card:nth-child(7){--zc:#f97316}.qcm-grid>.qcm-card:nth-child(8){--zc:#06b6d4}.badge-strip>a.pill:nth-child(1){--pc:#ef4444!important}.badge-strip>a.pill:nth-child(2){--pc:#f97316!important}.badge-strip>a.pill:nth-child(3){--pc:#eab308!important}.badge-strip>a.pill:nth-child(4){--pc:#22c55e!important}.badge-strip>a.pill:nth-child(5){--pc:#06b6d4!important}.badge-strip>a.pill:nth-child(6){--pc:#a855f7!important}.badge-strip>a.pill:nth-child(7){--pc:#4af2c8!important}.badge-strip>a.pill:nth-child(8){--pc:#ec4899!important}.badge-strip>a.pill:nth-child(9){--pc:#eef4ff!important}
+.wrap{max-width:1280px}.qcm-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.qcm-card{display:block;text-decoration:none}.qcm-card .title,.eyebrow+h1{font-family:'Orbitron',sans-serif}.qcm-card .title{font-size:16px;line-height:1.35}.qcm-card .desc{line-height:1.6}
+.qcm-card .badge{text-transform:none!important;letter-spacing:.02em!important;font-size:11px!important}.qcm-card .tag{font-size:10px!important;margin-bottom:4px}
+.badge-strip .pill{text-decoration:none;font-size:10.5px!important;padding:4px 12px!important}
+.notes{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-soft)}.footer-note{line-height:1.8}
+a:focus-visible{outline:2px solid #4af2c8;outline-offset:2px}
+</style><!-- /sysexpo-theme -->
+</head>
+<body>
+    <div class="wrap">
+        <p class="eyebrow">SysExpo · Concevoir des systèmes qui tiennent</p>
+        <h1>Portail SysExpo</h1>
+        <p class="subtitle">Choisissez un module pour comprendre, étape par étape, comment un système passe d'un seul serveur à des millions d'utilisateurs, et pourquoi il tombe en panne.</p>
+        <div class="card">
+            <div class="badge-strip">
+                <a class="pill" href="SysExpo_Anatomy.html#foundations">Fondations</a>
+                <a class="pill" href="SysExpo_Anatomy.html#scaling">Montée en charge</a>
+                <a class="pill" href="SysExpo_Anatomy.html#data">Données et stockage</a>
+                <a class="pill" href="SysExpo_Anatomy.html#communication">Communication</a>
+                <a class="pill" href="SysExpo_Anatomy.html#reliability">Fiabilité</a>
+                <a class="pill" href="SysExpo_Anatomy.html#architecture">Architecture</a>
+                <a class="pill" href="SysExpo_Anatomy.html#security">Sécurité</a>
+                <a class="pill" href="SysExpo_Anatomy.html#shipping">Livraison</a>
+                <a class="pill" href="SysExpo_Anatomy.html#design">Systèmes complets</a>
+            </div>
+            <hr class="divider" />
+            <div class="qcm-grid">
+                <a class="qcm-card" href="qcm-01-fondations-donnees.html">
+                    <div class="badge">QCM 1</div>
+                    <div class="title">Fondations, charge et données</div>
+                    <div class="desc">Le trajet d'une requête, la latence, la répartition de charge, les caches, les CDN, puis les bases, les index, la réplication et le partitionnement.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">24</span> questions</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> Zones 1 à 3</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> ~20 min</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag">Requête</span><span class="tag highlight">Cache</span><span class="tag highlight">Index</span><span class="tag">Partitions</span><span class="tag">Consensus</span></div>
+                </a>
+                <a class="qcm-card" href="qcm-02-communication-architecture.html">
+                    <div class="badge">QCM 2</div>
+                    <div class="title">Communication, fiabilité, architecture</div>
+                    <div class="desc">API, files de messages, temps réel, redondance, délais et relances, observabilité, microservices, sagas et traitement de flux.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">30</span> questions</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> Zones 4 à 6</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> ~25 min</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag highlight">API</span><span class="tag highlight">Files</span><span class="tag">Relances</span><span class="tag">Sagas</span><span class="tag">Flux</span></div>
+                </a>
+                <a class="qcm-card" href="qcm-03-securite-systemes.html">
+                    <div class="badge">QCM 3</div>
+                    <div class="title">Sécurité, livraison et systèmes</div>
+                    <div class="desc">Mots de passe et jetons, contrôle d'accès, chiffrement, tests, déploiements sans coupure et conception d'un système entier.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">29</span> questions</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> Zones 7 à 9</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> ~25 min</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag highlight">Jetons</span><span class="tag highlight">Accès</span><span class="tag">Chiffrement</span><span class="tag">Déploiement</span><span class="tag">Conception</span></div>
+                </a>
+                <a class="qcm-card" href="qcm-04-examen-complet.html">
+                    <div class="badge">QCM 4 · Recommandé</div>
+                    <div class="title">Examen complet : 83 questions</div>
+                    <div class="desc">Toutes les questions, dans un ordre nouveau à chaque passage. Idéal avant un entretien ou une évaluation.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">83</span> questions</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> Les 9 zones</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> ~70 min</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag highlight">Charge</span><span class="tag highlight">Données</span><span class="tag highlight">Fiabilité</span><span class="tag highlight">Sécurité</span><span class="tag highlight">Conception</span></div>
+                </a>
+                <a class="qcm-card" href="SysExpo_Anatomy.html">
+                    <div class="badge">Anatomy</div>
+                    <div class="title">SysExpo Anatomy</div>
+                    <div class="desc">40 notions en 9 zones et 445 étapes : à chaque étape, un schéma animé, les mesures, le journal des changements et l'explication.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">40</span> notions</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> 445 étapes</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> Recherche</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag highlight">Schémas</span><span class="tag highlight">Mesures</span><span class="tag">Cas réels</span><span class="tag">Corrections</span></div>
+                </a>
+                <a class="qcm-card" href="Schema_logique_SysExpo.html">
+                    <div class="badge">Schéma</div>
+                    <div class="title">Schéma logique</div>
+                    <div class="desc">Cinq produits qui grandissent, du premier serveur au système mondial : ce qui s'ajoute, pourquoi, et ce qui cassera ensuite.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">5</span> architectures</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> 30 paliers</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> ~30 min</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag highlight">SaaS</span><span class="tag highlight">Boutique</span><span class="tag">Marché</span><span class="tag">Mobile</span><span class="tag">Vidéo</span></div>
+                </a>
+                <a class="qcm-card" href="ateliers.html">
+                    <div class="badge">Ateliers</div>
+                    <div class="title">Incidents et calculs</div>
+                    <div class="desc">Une panne en cours, quatre décisions possibles, et l'effet de chacune sur le schéma. Plus des repérages et des calculs aux nombres toujours nouveaux.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">14</span> ateliers</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> 8 incidents</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> ~40 min</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag highlight">Incidents</span><span class="tag">Repérage</span><span class="tag highlight">Calculs</span></div>
+                </a>
+                <a class="qcm-card" href="fiches.html">
+                    <div class="badge">Théorie</div>
+                    <div class="title">Neuf fiches de synthèse</div>
+                    <div class="desc">L'essentiel de chaque zone : règles, nombres à connaître, tableaux « symptôme, cause, remède », avec un lien vers chaque étape.</div>
+                    <div class="meta">
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></svg> <span class="num">9</span> fiches</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg> À imprimer</span>
+                        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2"/></svg> Référence</span>
+                    </div>
+                    <div style="margin-top: 10px;"><span class="tag highlight">Règles</span><span class="tag highlight">Nombres</span><span class="tag">Remèdes</span></div>
+                </a>
+            </div>
+            <hr class="divider" />
+            <div class="notes">
+                <div>Tous les modules sont dans le même dossier que ce portail et fonctionnent sans installation.</div>
+                <div>Votre avancement reste dans votre navigateur. Rien n'est envoyé.</div>
+                <div>Les encadrés « Corrigé » et « Complété » signalent ce que SysExpo ajoute au cours d'origine, avec la source.</div>
+            </div>
+        </div>
+        <footer class="footer-note">SysExpo · Conception de systèmes · 2026<br>D'après « System Design, an interactive course » de Dilum Sanjaya, entièrement réécrit en français.</footer>
+    </div>
+</body>
+</html>
