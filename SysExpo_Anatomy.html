@@ -396,6 +396,16 @@ a.more-btn{display:block;text-decoration:none}
  .topbar .btn{padding:8px 10px}
 }
 @media (prefers-reduced-motion:reduce){.pdot,.pkt,.lc,.sim-dot,.lc-status,.logline{animation:none!important;transition:none!important}}
+/* ===== bouton pause, le même dans tous les modes animés ===== */
+.anim-hdr{min-height:43px;gap:10px}.anim-status{margin-left:auto}
+.btn-pause{display:none;align-items:center;justify-content:center;gap:9px;min-width:124px;padding:6px 14px;background:var(--p);border:1px solid var(--p);border-radius:var(--r4);color:#06121a;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;flex-shrink:0;transition:background .2s,color .2s}
+.btn-pause svg{width:11px;height:11px;fill:currentColor}
+.btn-pause.pause{background:#eab308;border-color:#eab308}
+.btn-pause.pret{background:transparent;color:var(--p)}
+.btn-pause:focus-visible{outline:2px solid #eef4ff;outline-offset:2px}
+.fige .anim-area *,.fige .lc,.fige .lc *{animation-play-state:paused!important}
+.fige .rail-ici .sim-step-body{animation:none!important}
+@media (max-width:900px){.btn-pause{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;min-width:158px;padding:13px 20px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.6)}.btn-pause.pret{background:#0d0d1e}}
 </style>
 </head>
 <body>
@@ -436,6 +446,7 @@ a.more-btn{display:block;text-decoration:none}
           <div class="anim-dot" id="sys-dot" style="background:var(--text3)"></div>
           <span id="sys-state">EN ATTENTE</span>
         </div>
+        <button class="btn-pause" id="anim-pause" onclick="animPause()" title="Barre d'espace"></button>
       </div>
       <div class="anim-canvas" id="anim-canvas">
         <div class="bus-vert"></div>
@@ -765,7 +776,7 @@ function activateLayer(idx){
   document.getElementById('lc-'+it.id).classList.add('active');
   const s=document.getElementById('ls-'+it.id);
   if(s){s.textContent='OK';s.className='lc-status s-on';}
-  montreLiens(idx);
+  document.body.classList.remove('fige');bootT=0;montreLiens(idx);
   logMsg(it.lacune?'warn':'ok', `${ZONES[it.zone].name} · ${it.name} : ${it.sub}`);
   selectLayer(idx);
   document.getElementById('lc-'+it.id).scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -785,19 +796,19 @@ function startBoot(){
   setSysState('PARCOURS','#eab308');
   logMsg('data','════ DÉBUT DU PARCOURS · REQUÊTE → SYSTÈME COMPLET ════');
   setProcessing(0);
-  const spd=parseInt(document.getElementById('speed-sel').value)||1600;
-  autoTimer=setInterval(()=>{
-    activateLayer(bootStep);
-    bootStep++;
-    if(bootStep<ITEMS.length){
-      setProcessing(bootStep);
-    } else {
-      clearInterval(autoTimer);autoTimer=null;
-      bootStep=-1;
-      setSysState('TERMINÉ','#22c55e');
-      logMsg('ok','════ PARCOURS TERMINÉ · '+ITEMS.length+' notions passées en revue ════');
-    }
-  },spd);
+  bootT=0;bootHorloge();
+}
+function bootPas(){
+  activateLayer(bootStep);
+  bootStep++;
+  if(bootStep<ITEMS.length){
+    setProcessing(bootStep);
+  } else {
+    clearInterval(autoTimer);autoTimer=null;
+    bootStep=-1;
+    setSysState('TERMINÉ','#22c55e');
+    logMsg('ok','════ PARCOURS TERMINÉ · '+ITEMS.length+' notions passées en revue ════');
+  }
 }
 
 function stepNext(){
@@ -1066,6 +1077,49 @@ function montreLiens(idx){
   c.innerHTML=`<b>${it.name}</b><p>${it.info}</p>${vus.length?`<span>Déjà vu et lié : ${noms(vus)}</span>`:''}${suite.length?`<span>À venir : ${noms(suite)}</span>`:''}`;
   c.classList.toggle('haut',Y(idx)>h/2);c.style.top=Math.max(34,Math.min(h-c.offsetHeight-10,Y(idx)-c.offsetHeight/2))+'px';
 }
+// ============================================================
+// PAUSE : un seul bouton, au même endroit dans tous les modes animés
+// ============================================================
+const PAUSE_IC={marche:'<path d="M1 0h3v11H1zM7 0h3v11H7z"/>',pause:'<path d="M1 0l10 5.5L1 11z"/>',pret:'<path d="M1 0l10 5.5L1 11z"/>'};
+const PAUSE_TX={marche:'Pause',pause:'Reprendre',pret:'Lecture'};
+let pauseVu='';
+function majPause(){
+  const e=animEtat(),b=document.getElementById('anim-pause'),m=capActive||simActive||theoryActive,cle=e+'|'+m;
+  if(e!=='pause'&&!(e===null&&autoTimer===null&&bootStep>=0))document.body.classList.remove('fige');
+  if(cle===pauseVu)return;pauseVu=cle;
+  b.style.display=e?'inline-flex':'none';
+  if(e){b.className='btn-pause '+e;b.innerHTML='<svg viewBox="0 0 11 11" aria-hidden="true">'+PAUSE_IC[e]+'</svg>'+PAUSE_TX[e];}
+  if(m)setSysState(e==='marche'?'LECTURE':e==='pause'?'EN PAUSE':'EN ATTENTE',e==='marche'?'#22c55e':e==='pause'?'#eab308':'var(--text3)');
+  else if(e)setSysState(e==='marche'?'PARCOURS':'EN PAUSE',e==='marche'?'#eab308':'#06b6d4');
+}
+function animPause(){const e=animEtat();if(!e)return;if(e==='marche'){animFige();document.body.classList.add('fige');logMsg('info','Animation en pause');}else{document.body.classList.remove('fige');animReprend(e);}majPause();}
+setInterval(majPause,120);
+document.addEventListener('keydown',e=>{if(e.key!==' '||e.defaultPrevented||false||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|BUTTON|TEXTAREA|A)$/.test(e.target.tagName)||document.querySelector('.search-overlay.open,.modal-overlay.open')||!animEtat())return;e.preventDefault();animPause();});
+// parcours : une horloge que l'on peut arrêter puis reprendre au même instant
+let bootT=0,bootLast=0;
+function bootHorloge(){
+  if(autoTimer)clearInterval(autoTimer);bootLast=performance.now();
+  autoTimer=setInterval(()=>{const n=performance.now();bootT+=Math.min(1000,n-bootLast);bootLast=n;if(bootT>=(parseInt(document.getElementById('speed-sel').value)||1600)){bootT=0;bootPas();}},40);
+}
+function animEtat(){
+  if(capActive)return capIdx>=0&&schema?(schema.pause?'pause':'marche'):null;
+  if(simActive?simScnIdx>=0:theoryActive&&theoryIdx>=0)return sceneMode?(sceneMode.pause?'pause':'marche'):null;
+  if(simActive||theoryActive||pureTheoryActive)return null;
+  return autoTimer?'marche':bootStep>=0?'pause':null;
+}
+let capMemo=false;
+function animFige(){
+  if(capActive){capMemo=!!capTimer;capStop();schema.pause=true;}
+  else if(simActive||theoryActive)sceneMode.pause=true;
+  else{clearInterval(autoTimer);autoTimer=null;}
+}
+function animReprend(){
+  if(capActive){schema.pause=false;if(capMemo){capMemo=false;capPlay();}}
+  else if(simActive||theoryActive)sceneMode.pause=false;
+  else bootHorloge();
+}
+const schemaMarche=s=>{if(s&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.pause=false;};
+
 function escHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -1183,7 +1237,7 @@ function montreScene(id,h,leg,titre){
   cadreModes();
   if(!sceneMode)sceneMode=new Schema(el('mode-toile'));
   if(sceneId!==id){sceneMode.n.forEach(e=>e.remove());sceneMode.n.clear();sceneMode.gl.innerHTML='';sceneMode.vb=null;sceneId=id;}
-  sceneMode.vit=1600/(parseInt(el('speed-sel').value)||1600);
+  schemaMarche(sceneMode);sceneMode.vit=1600/(parseInt(el('speed-sel').value)||1600);
   sceneMode.montre(h.g,`Schéma : ${titre}, ${h.label}`);
   el('mode-leg').innerHTML=legende(leg);
 }
@@ -1374,7 +1428,7 @@ function startCapture(i,k=0){
   versPetit('anim-area');logMsg('data','════ SCHÉMA · '+ITEMS[i].name+' ════');showPacket(k);}
 function renderCap(){
   const it=ITEMS[capIdx],cles=it.stx[0].m.map(m=>m[0]);
-  schema.vit=1600/(parseInt(el('speed-sel').value)||1600);
+  schemaMarche(schema);schema.vit=1600/(parseInt(el('speed-sel').value)||1600);
   schema.montre(it.stx[capPkt].g,`Schéma : ${it.name}, ${it.stx[capPkt].t}`);
   el('cap-leg').innerHTML=legende(it.leg);
   el('cap-thead').innerHTML=`<tr><th>N°</th><th>Étape</th>${cles.map(k=>`<th>${MET[k]}</th>`).join('')}</tr>`;
@@ -1403,7 +1457,7 @@ function capNext(){if(capIdx<0)return;capStop();if(capPkt<ITEMS[capIdx].stx.leng
 function capPrev(){if(capIdx<0)return;capStop();if(capPkt>0)showPacket(capPkt-1);}
 function capReset(){if(capIdx<0)return;capStop();capShown=0;showPacket(0);logMsg('warn','Schéma rejoué depuis le début');}
 /* Lecture : trois battements par étape, le temps de suivre les flux. */
-function capPlay(){if(capIdx<0)return;if(capTimer){capStop();return;}
+function capPlay(){if(capIdx<0)return;if(capTimer){animPause();return;}
   schema.pause=false;const spd=(parseInt(el('speed-sel').value)||1600)*3;
   if(capPkt>=ITEMS[capIdx].stx.length-1){capShown=0;showPacket(0);}
   el('cap-play').textContent='❚❚ Pause';
