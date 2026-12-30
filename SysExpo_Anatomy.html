@@ -303,7 +303,35 @@ b{color:var(--textb);font-weight:600}
 @keyframes naitre{from{opacity:0}}
 .bat{animation:battre 1.2s ease-in-out infinite}
 @keyframes battre{50%{stroke-opacity:.2}}
-@media (prefers-reduced-motion:reduce){.nd,.neuf,.bat{transition:none;animation:none}}
+/* ===== parcours, simulation et mise en pratique animés ===== */
+#lien-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lien-svg path{fill:none;stroke-width:1.6;stroke-linecap:round}
+#lien-svg .vu{stroke-dasharray:1;stroke-dashoffset:1;animation:lien .7s .25s ease-out forwards}
+#lien-svg .avenir{stroke-dasharray:3 5;opacity:0;animation:apparait .4s .7s forwards}
+#lien-svg .bout{opacity:0;animation:apparait .3s .8s forwards}
+#lien-svg .tete{animation:tete 1.6s ease-in-out infinite}
+@keyframes lien{to{stroke-dashoffset:0}}@keyframes apparait{to{opacity:.55}}@keyframes tete{50%{opacity:.35}}
+#lien-carte{position:absolute;left:14px;width:min(30%,240px);padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--lcolor);border-radius:var(--r8);pointer-events:none;transition:top .5s cubic-bezier(.4,0,.2,1)}
+#lien-carte b{display:block;font-family:'Rajdhani',sans-serif;font-size:17px;color:var(--textb);line-height:1.2}
+#lien-carte p{font-size:11px;line-height:1.6;margin-top:6px}
+#lien-carte span{display:block;font-size:10px;color:var(--text2);line-height:1.6;margin-top:8px}
+.lbl-right{transition:color .3s,opacity .3s}
+.lbl-right.ici{max-width:none;color:var(--textb);opacity:1;font-size:10px;z-index:1;background:var(--bg)}
+.lbl-right.lie{color:var(--lcolor);opacity:1}
+.sim-scene{flex-shrink:0;border-bottom:1px solid var(--border);overflow-x:auto}
+.sim-scene svg{display:block}
+.sim-scene .wire{stroke:var(--border2);stroke-width:1.5}
+.sim-scene .node{fill:none;stroke:var(--text2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sim-scene .node .disc{fill:var(--bg3);stroke:var(--border2)}
+.sim-scene .node.on{stroke:var(--textb)}.sim-scene .node.on .disc{stroke:var(--sv)}
+.sim-scene .host{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;fill:var(--textb);text-anchor:middle}
+.sim-scene .pl{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-anchor:middle}
+.rail-av .sim-step-line{transform-origin:top;animation:coule .55s ease-in-out both}
+@keyframes coule{from{transform:scaleY(0)}}
+.rail-ici .sim-step-body{animation:entre .35s .35s ease-out both}
+@keyframes entre{from{opacity:0;transform:translateX(-8px)}}
+@media (max-width:900px){#lien-carte{left:10px;right:10px;width:auto;top:auto!important;bottom:10px}#lien-carte.haut{top:30px!important;bottom:auto}#lien-carte p{display:none}}
+@media (prefers-reduced-motion:reduce){#lien-svg .vu{stroke-dashoffset:0}#lien-svg .avenir,#lien-svg .bout{opacity:.55}.nd,.neuf,.bat{transition:none;animation:none}}
 .leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:10.5px;color:var(--text2)}
 .leg span{display:flex;align-items:center;gap:6px}.leg i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .pan{background:#050510;border:1px solid var(--border2);border-radius:8px;padding:10px 13px;font-size:11.5px;min-width:0;flex:1 1 260px;max-width:460px}
@@ -413,6 +441,8 @@ a.more-btn{display:block;text-decoration:none}
         <div class="bus-vert"></div>
         <div class="bus-lbl">CHAÎNE BESOIN → SOLUTION</div>
         <div id="connectors"></div>
+        <svg id="lien-svg" aria-hidden="true"></svg>
+        <div id="lien-carte" style="display:none"></div>
         <div class="mode-scene" id="mode-scene" style="display:none"><div class="toile" id="mode-toile"></div><div class="leg" id="mode-leg"></div></div>
         <div id="pkt-wrap"></div>
       </div>
@@ -661,7 +691,7 @@ function buildConnectors(){
     dot.style.top=y+'px';dot.style.setProperty('--lcolor',ZONES[it.zone].color);
     wrap.appendChild(dot);
     const lr=document.createElement('div');
-    lr.className='lbl-right';lr.style.top=y+'px';lr.textContent=it.name;wrap.appendChild(lr);
+    lr.className='lbl-right';lr.style.top=y+'px';lr.textContent=it.name;lr.id='hl-'+it.id;lr.style.setProperty('--lcolor',ZONES[it.zone].color);wrap.appendChild(lr);
   });
 }
 
@@ -735,7 +765,7 @@ function activateLayer(idx){
   document.getElementById('lc-'+it.id).classList.add('active');
   const s=document.getElementById('ls-'+it.id);
   if(s){s.textContent='OK';s.className='lc-status s-on';}
-  spawnPacket(idx);
+  montreLiens(idx);
   logMsg(it.lacune?'warn':'ok', `${ZONES[it.zone].name} · ${it.name} : ${it.sub}`);
   selectLayer(idx);
   document.getElementById('lc-'+it.id).scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -797,7 +827,7 @@ function resetSystem(silent){
     const hd=document.getElementById('hd-'+it.id);
     if(hd)hd.classList.remove('active');
   });
-  document.getElementById('pkt-wrap').innerHTML='';
+  effaceLiens();document.getElementById('pkt-wrap').innerHTML='';
   document.getElementById('info-panel').innerHTML=`
     <div class="ip-empty">
       <div class="ip-empty-icon">⬡</div>
@@ -1003,7 +1033,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('load',()=>{setTimeout(()=>{const i=document.getElementById('search-input');i.addEventListener('input',()=>renderSearch(i.value));},150);});
 
-window.addEventListener('resize',()=>{setTimeout(buildConnectors,100);});
+window.addEventListener('resize',()=>{setTimeout(()=>{buildConnectors();if(lienIdx>=0)montreLiens(lienIdx);},100);});
 window.addEventListener('load',()=>{setTimeout(init,100);});
 
 function jumpTo(id){
@@ -1015,6 +1045,27 @@ function jumpTo(id){
   el('m-body').scrollTop=0;
 }
 
+// ============================================================
+// PARCOURS : chaque protocole montre ceux auxquels il est lié
+// ============================================================
+let lienIdx=-1;
+function effaceLiens(){lienIdx=-1;const s=document.getElementById('lien-svg');if(s)s.innerHTML='';const c=document.getElementById('lien-carte');if(c)c.style.display='none';document.querySelectorAll('.lbl-right.ici,.lbl-right.lie').forEach(e=>e.classList.remove('ici','lie'));}
+function montreLiens(idx){
+  const prec=lienIdx;effaceLiens();lienIdx=idx;
+  const it=ITEMS[idx],cv=document.getElementById('anim-canvas'),w=cv.offsetWidth,h=cv.offsetHeight,pas=h/(ITEMS.length+1),Y=i=>h-(i+1)*pas,x=w/2,col=i=>ZONES[ITEMS[i].zone].color,moi=col(idx);
+  const L=it.links.map(id=>ITEMS.findIndex(t=>t.id===id)).filter(i=>i>=0),vus=L.filter(i=>i<=idx),suite=L.filter(i=>i>idx);
+  document.getElementById('hd-'+it.id).classList.add('active');document.getElementById('hl-'+it.id).classList.add('ici');
+  L.forEach(i=>document.getElementById('hl-'+ITEMS[i].id).classList.add('lie'));
+  const arc=i=>{const d=Math.abs(Y(i)-Y(idx)),b=Math.min(w*.17,18+d*.42);return `M${x} ${Y(idx)}C${x-b} ${Y(idx)} ${x-b} ${Y(i)} ${x} ${Y(i)}`;};
+  let s=prec>=0&&prec!==idx?`<path class="vu" pathLength="1" style="animation-delay:0s" d="M${x} ${Y(prec)}L${x} ${Y(idx)}" stroke="${moi}"/>`:'';
+  vus.forEach(i=>s+=`<path class="vu" pathLength="1" d="${arc(i)}" stroke="${col(i)}"/><circle class="bout" cx="${x}" cy="${Y(i)}" r="5" fill="${col(i)}"/>`);
+  suite.forEach(i=>s+=`<path class="avenir" d="${arc(i)}" stroke="${col(i)}"/>`);
+  document.getElementById('lien-svg').innerHTML=s+`<circle class="tete" cx="${x}" cy="${Y(idx)}" r="9" fill="none" stroke="${moi}" stroke-width="2"/><circle cx="${x}" cy="${Y(idx)}" r="4.5" fill="${moi}"/>`;
+  const c=document.getElementById('lien-carte'),noms=a=>a.map(i=>ITEMS[i].name).join(', ');
+  c.style.setProperty('--lcolor',moi);c.style.display='block';
+  c.innerHTML=`<b>${it.name}</b><p>${it.info}</p>${vus.length?`<span>Déjà vu et lié : ${noms(vus)}</span>`:''}${suite.length?`<span>À venir : ${noms(suite)}</span>`:''}`;
+  c.classList.toggle('haut',Y(idx)>h/2);c.style.top=Math.max(34,Math.min(h-c.offsetHeight-10,Y(idx)-c.offsetHeight/2))+'px';
+}
 function escHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
